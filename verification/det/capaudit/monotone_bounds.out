@@ -1,0 +1,8 @@
+constants: (mu*theta)^-2 = 0.82009, theta0^2 = 0.80015, theta0^2*hmax = 0.88264
+(1) multicomp, max(a,b) >= 7 (any member Z, any attachments, worst unknowns): L odd <= 0.89293, L even <= 0.92201
+    at the boundary: odd (a,b)=(7,3) 0.85703, (3,7) 0.89293; even (7,3) 0.92201, (7,4) 0.88758
+    per unit of the removed end's degree (>= 4): its child x theta0^2 = 0.80015; the other child unchanged (r = theta0)
+(2) vcut_c2: 6072 steps kc -> kc+1 (kc = 7..40): F1 or max F2 increased in 0; largest F2 step ratio 0.88264
+(3) spectral: exact comparison fails for d in 3..40: []; tail (d > 40, R_d^2 < d^1.01) margin log(rhs/lhs) at d = 41: 14.1 (> 0, increasing)
+(4) c4rule: worst_col(dc+1) > worst_col(dc) for some dc >= 4: [] (0); ratio per unit = 0.80015; rc(d) = theta0 for every d >= 4
+(5) new P6: one more thread multiplies f2 by mu^-2 theta^-2 theta0^2 = 0.65619; one more attachment edge by <= theta0^2 = 0.80015; f1 <= mu^-2 theta^-2 theta0^2 = 0.65619

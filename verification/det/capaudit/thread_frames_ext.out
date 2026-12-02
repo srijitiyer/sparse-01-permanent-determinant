@@ -1,0 +1,4 @@
+L=2: 425 graphs X + thread (X in E_det, all opposite-side p, q); 106 with a member component in X - p - q; worst non-member |det|/(class bound Psi) = 0.99315 at (8, 1, 13, False); new exceptional graphs: []
+L=4: 425 graphs X + thread (X in E_det, all opposite-side p, q); 106 with a member component in X - p - q; worst non-member |det|/(class bound Psi) = 0.98463 at (1, 0, 1, True); new exceptional graphs: []
+L=6: 425 graphs X + thread (X in E_det, all opposite-side p, q); 106 with a member component in X - p - q; worst non-member |det|/(class bound Psi) = 0.80749 at (1, 0, 4, False); new exceptional graphs: []
+L=8: 425 graphs X + thread (X in E_det, all opposite-side p, q); 106 with a member component in X - p - q; worst non-member |det|/(class bound Psi) = 0.84765 at (0, 0, 1, True); new exceptional graphs: []

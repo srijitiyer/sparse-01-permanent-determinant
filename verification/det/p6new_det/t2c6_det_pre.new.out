@@ -1,0 +1,6 @@
+tried 14 configurations; survivors (not preempted): 0
+boundary-edge counts of survivors: Counter()
+
+==== narrowed-predicate summary for t2c6_det_pre.py 
+predicate calls 6; original vs re-implementation mismatches 0; old predicate fired 6, new fires 6; freed (old yes, new no) 0
+recorded survivors/failures (kind, previously pre-empted by the old predicate): {}

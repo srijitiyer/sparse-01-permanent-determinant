@@ -1,0 +1,20 @@
+time 150s seed 3
+  generated: 110415
+  balanced: 107438
+  pre: 1088
+  p4star: 493
+  valid: 535
+  main theta333 b>1: 107
+  side theta333 b>1: 371
+  case alpha: 545
+  children with >= 2 components b > 1: 182
+  frame: 60
+  case gamma2: 72
+  side K2 b>1: 29
+  case gamma2': 2
+worst S per case:
+  alpha    1.979475  (['theta333', 'theta333'], ['-'], 2)
+  gamma2   1.847381  (['E9(theta+P2)', 'theta333'], ['-', 'K2'], 2)
+  gamma2'  1.711484  (['-', 'M8'], ['-', 'theta333'], 1)
+worst T1 certificate (relative to c* Psi): 0.919890  pieces ['K2', 'E03T', 'Pcrc']
+lemma failures: 0  []

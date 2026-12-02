@@ -1,0 +1,8 @@
+S=(0,) (M8 labels; 0=c1, 3=c5, 5=c3) Datt=(3, 7): |V|=32 degs=[2, 4, 4, 4] rules applying: none
+   A members [['K2'], ['M8']]  f_u=0.499913 alpha=0.836999  f_y=0.508156 beta=1.032682  T1=0.926583  h(H)/c*=0.0359
+S=(0, 3) (M8 labels; 0=c1, 3=c5, 5=c3) Datt=(3,): |V|=32 degs=[2, 4, 4, 4] rules applying: none
+   A members [['K2'], ['M8']]  f_u=0.499913 alpha=0.830182  f_y=0.508156 beta=1.032682  T1=0.923175  h(H)/c*=0.1235
+S=(0, 3) (M8 labels; 0=c1, 3=c5, 5=c3) Datt=(3, 7): |V|=32 degs=[2, 4, 4, 5] rules applying: none
+   A members [['K2'], ['M8']]  f_u=0.499913 alpha=0.747553  f_y=0.508156 beta=1.032682  T1=0.881868  h(H)/c*=0.1130
+S=(5,) (M8 labels; 0=c1, 3=c5, 5=c3) Datt=(3, 7): |V|=32 degs=[2, 4, 4, 4] rules applying: ['P6']
+   A members [['K2'], ['M8']]  f_u=0.499913 alpha=0.836999  f_y=0.508156 beta=1.032682  T1=0.926583  h(H)/c*=0.1794

@@ -1,0 +1,4 @@
+permanent E: 15 members; E_det: 14 members
+|V|=8 degs=[2, 2, 2, 2, 2, 2, 2, 2] pm=2 |det|=0 -> NOT in E_det; class C1; det-exceptional (exact 42nd-power test): False; |det|/(class bound*Psi) = 0.00000; strong form holds: True
+|V|=12 degs=[2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3] pm=5 |det|=3 -> NOT in E_det; class C1; det-exceptional (exact 42nd-power test): False; |det|/(class bound*Psi) = 0.62532; strong form holds: True
+E_det members not in the permanent E: [(10, [2, 2, 2, 2, 2, 2, 3, 3, 3, 3], 4)]

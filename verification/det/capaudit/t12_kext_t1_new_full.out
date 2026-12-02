@@ -1,0 +1,7 @@
+tried 48782 configurations; survivors (not preempted): 64
+outside attachments of survivors (host vertices of padding): {(902,): 4, (): 60}
+survivors whose whole graph is the local picture: 60
+
+[capaudit] predicate=new; survivors by k = |W1|: {4: 26, 5: 36, 6: 2}
+[capaudit] finite survivors (whole graph = local picture): 60; worst exact |det|/(class bound * Psi) = 0.26050
+[capaudit] non-finite survivors by (k, carriers of the outside): {(4, (902,)): 2, (6, (902,)): 2}

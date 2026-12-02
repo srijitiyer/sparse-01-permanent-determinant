@@ -1,0 +1,16 @@
+admissible M=∅ pairs (lows <= 1, no P4* on C/D): 49500  max formula T1 = 0.889897
+formula vs graph evaluator on 52 pairs: max |difference| = 4.44e-16
+
+top pairs, global checks:
+  T1=0.889897 h(H)/c*=0.0000 preempted by ['P4*', 'P6']  A-mems=[['theta333'], ['E7(14)']] B-mems=[['theta333'], []]
+  T1=0.889897 h(H)/c*=0.0000 preempted by ['P4*', 'P6']  A-mems=[['theta333'], ['E7(14)']] B-mems=[['theta333'], []]
+  T1=0.889897 h(H)/c*=0.0000 preempted by ['P4*', 'P6']  A-mems=[['theta333'], ['E7(14)']] B-mems=[['theta333'], []]
+  T1=0.889897 h(H)/c*=0.0000 preempted by ['P4*', 'P6']  A-mems=[['theta333'], ['E5(12)']] B-mems=[['theta333'], []]
+  T1=0.889897 h(H)/c*=0.0000 preempted by ['P4*', 'P6']  A-mems=[['theta333'], ['E5(12)']] B-mems=[['theta333'], []]
+  T1=0.889897 h(H)/c*=0.0000 preempted by ['P4*', 'P6']  A-mems=[['theta333'], ['E5(12)']] B-mems=[['theta333'], []]
+  T1=0.889897 h(H)/c*=0.0000 preempted by ['P4*', 'P6']  A-mems=[['E7(14)'], ['theta333']] B-mems=[[], ['theta333']]
+  T1=0.889897 h(H)/c*=0.0000 preempted by ['P4*', 'P6']  A-mems=[['E7(14)'], ['theta333']] B-mems=[[], ['theta333']]
+  T1=0.889897 h(H)/c*=0.0000 preempted by ['P4*', 'P6']  A-mems=[['E7(14)'], ['theta333']] B-mems=[[], ['theta333']]
+  T1=0.889897 h(H)/c*=0.0000 preempted by ['P4*', 'P6']  A-mems=[['E5(12)'], ['theta333']] B-mems=[[], ['theta333']]
+  T1=0.889897 h(H)/c*=0.0000 preempted by ['P4*', 'P6']  A-mems=[['E5(12)'], ['theta333']] B-mems=[[], ['theta333']]
+  T1=0.889897 h(H)/c*=0.0000 preempted by ['P4*', 'P6']  A-mems=[['E5(12)'], ['theta333']] B-mems=[[], ['theta333']]

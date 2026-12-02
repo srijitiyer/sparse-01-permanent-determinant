@@ -1,0 +1,21 @@
+ 0 K2                   max attachments from one vertex k = 1 (1,)
+ 1 C6                   max attachments from one vertex k = 1 (1,)
+ 2 M8                   max attachments from one vertex k = 2 (4, 6)
+      cut vertices: w=2(deg 2): 6v:C6 | 1v:- ; w=1(deg 3): 5v:- | 2v:K2
+ 3 theta333             max attachments from one vertex k = 1 (1,)
+ 4 C8                   max attachments from one vertex k = 2 (1, 7)
+ 5 E5(10)               max attachments from one vertex k = 2 (8, 9)
+ 6 E6(12)               max attachments from one vertex k = 2 (4, 11)
+ 7 E7(C6-C6)            max attachments from one vertex k = 2 (1, 11)
+      cut vertices: w=1(deg 3): 6v:C6 | 5v:- ; w=0(deg 3): 6v:C6 | 5v:-
+ 8 E8(12)               max attachments from one vertex k = 2 (1, 11)
+ 9 E9(14)               max attachments from one vertex k = 2 (4, 12)
+10 E10(C6-thetaInt)     max attachments from one vertex k = 2 (1, 12)
+      cut vertices: w=1(deg 3): 8v:theta333 | 5v:- ; w=0(deg 3): 6v:C6 | 7v:-
+11 E11(theta+P2)        max attachments from one vertex k = 2 (5, 7)
+      cut vertices: w=2(deg 2): 8v:theta333 | 1v:- ; w=1(deg 4): 7v:- | 2v:K2
+12 theta3333            max attachments from one vertex k = 1 (1,)
+13 E13(C6-thetaPole)    max attachments from one vertex k = 2 (1, 13)
+      cut vertices: w=1(deg 4): 6v:C6 | 7v:- ; w=0(deg 3): 8v:theta333 | 5v:-
+14 E14(theta-theta)     max attachments from one vertex k = 2 (1, 15)
+      cut vertices: w=1(deg 4): 8v:theta333 | 7v:- ; w=0(deg 4): 8v:theta333 | 7v:-

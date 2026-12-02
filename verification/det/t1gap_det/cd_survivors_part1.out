@@ -1,0 +1,10 @@
+unordered admissible pairs: 24795  max T1: 0.889897
+checked pairs [0,12500) in 351s: {'P4*': 12016}
+survivors without P5/P6 pre-emption: 484 survivors; worst T1 = 0.887058
+   T1=0.887058 h(H)/c*=0.0000  C=theta333 w1=1 N3=[5]  D=theta333 w2=1 N4=[0, 2, 3]  A-members=[['theta333'], ['theta333']] B-members=[[], ['theta333']]
+   T1=0.887058 h(H)/c*=0.0000  C=theta333 w1=1 N3=[0]  D=theta333 w2=1 N4=[0, 2, 3]  A-members=[['theta333'], ['theta333']] B-members=[[], ['theta333']]
+   T1=0.885172 h(H)/c*=0.0000  C=theta333 w1=1 N3=[0, 2, 3]  D=E13(new10,C4) w2=0 N4=[1]  A-members=[['theta333'], ['E13(new10,C4)']] B-members=[['theta333'], []]
+survivors with P5/P6 pre-emption: 355 survivors; worst T1 = 0.885172
+   T1=0.885172 h(H)/c*=0.0000  C=theta333 w1=1 N3=[0, 2, 3]  D=E13(new10,C4) w2=0 N4=[1]  A-members=[['theta333'], ['E13(new10,C4)']] B-members=[['theta333'], []]
+   T1=0.885172 h(H)/c*=0.0000  C=theta333 w1=1 N3=[0, 2, 3]  D=E4(10,3^4) w2=1 N4=[2]  A-members=[['theta333'], ['E4(10,3^4)']] B-members=[['theta333'], []]
+   T1=0.882333 h(H)/c*=0.0000  C=theta333 w1=1 N3=[0, 2, 3]  D=E4(10,3^4) w2=1 N4=[5]  A-members=[['theta333'], ['E4(10,3^4)']] B-members=[['theta333'], []]

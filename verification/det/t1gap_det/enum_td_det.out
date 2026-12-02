@@ -1,0 +1,12 @@
+P4* (M=5v-nonmember)                     112
+P4* (M=7v-nonmember)                     264
+P4* (M=C6)                               76
+R⊆ (M=1v-nonmember)                      49
+cut vertex                               38
+gluings                                  2606
+leaf (M=K2)                              25
+not T1 (M=5v-nonmember)                  338
+not T1 (M=7v-nonmember)                  618
+not T1 (M=C6)                            486
+not T1 (M=theta333)                      600
+survivors: 0  worst: None

@@ -1,0 +1,21 @@
+Desargues: w2 = 0  w4 attaches to (3, 7)
+
+Y3=M8, w4~c1: |V|=32 degs={'w1': 2, 'w2': 4, 'w3': 4, 'w4': 4}
+  rules: {'leaf': False, 'cycle': False, 'bridge': False, 'cutvertex': False, 'P4*': False, 'P5': False, 'P6': False, 'C4free': False, 'bipartite': True}  P6 detail: []
+  A grandchildren member comps: [['K2'], ['M8']]  B: [[], []]
+  f_u=0.499913 alpha=0.836999 f_y=0.508156 beta=1.032682  T1=0.926583   exact h(H)/c*=0.340825
+
+Y3=M8, w4~c3: |V|=32 degs={'w1': 2, 'w2': 4, 'w3': 4, 'w4': 4}
+  rules: {'leaf': False, 'cycle': False, 'bridge': False, 'cutvertex': False, 'P4*': False, 'P5': False, 'P6': True, 'C4free': True, 'bipartite': True}  P6 detail: [(('w3', 'c3'), [['c1', 'c2'], ['c4', 'c5']])]
+  A grandchildren member comps: [['K2'], ['M8']]  B: [[], []]
+  f_u=0.499913 alpha=0.836999 f_y=0.508156 beta=1.032682  T1=0.926583   exact h(H)/c*=0.340825
+
+Y3=E11, w4~a0: |V|=34 degs={'w1': 2, 'w2': 4, 'w3': 5, 'w4': 4}
+  rules: {'leaf': False, 'cycle': False, 'bridge': False, 'cutvertex': False, 'P4*': False, 'P5': False, 'P6': True, 'C4free': False, 'bipartite': True}  P6 detail: [(('w3', 's6'), [['a3', 'a8'], ['a4', 'a9']])]
+  A grandchildren member comps: [['K2'], ['E11(theta+P2)']]  B: [[], []]
+  f_u=0.499913 alpha=0.734992 f_y=0.508156 beta=1.032682  T1=0.875589   exact h(H)/c*=0.286604
+
+Y3=E11, w4~s6: |V|=34 degs={'w1': 2, 'w2': 4, 'w3': 5, 'w4': 4}
+  rules: {'leaf': False, 'cycle': False, 'bridge': False, 'cutvertex': False, 'P4*': False, 'P5': False, 'P6': True, 'C4free': True, 'bipartite': True}  P6 detail: [(('w3', 's6'), [['a0', 'a5'], ['a3', 'a8'], ['a4', 'a9']])]
+  A grandchildren member comps: [['K2'], ['E11(theta+P2)']]  B: [[], []]
+  f_u=0.499913 alpha=0.741702 f_y=0.508156 beta=1.032682  T1=0.878943   exact h(H)/c*=0.291330

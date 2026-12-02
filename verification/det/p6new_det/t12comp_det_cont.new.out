@@ -1,0 +1,15 @@
+tried 56234 configurations; survivors (not preempted): 56
+   ('K2', 'theta', 101, 1, 102, (0, 103), 1.1128313723788932)
+   ('K2', 'theta', 101, 1, 102, (0, 104), 1.1128313723788932)
+   ('K2', 'theta', 101, 1, 102, (0, 100, 103), 1.1128313723788932)
+   ('K2', 'theta', 101, 1, 102, (0, 100, 104), 1.1128313723788932)
+   ('K2', 'theta', 101, 1, 102, (0, 103, 104), 1.1128313723788932)
+   ('K2', 'theta', 101, 1, 105, (0, 100), 1.1128313723788932)
+   ('K2', 'theta', 101, 1, 105, (0, 104), 1.1128313723788932)
+   ('K2', 'theta', 101, 1, 105, (0, 100, 103), 1.1128313723788932)
+   ('K2', 'theta', 101, 1, 105, (0, 100, 104), 1.1128313723788932)
+   ('K2', 'theta', 101, 1, 105, (0, 103, 104), 1.1128313723788932)
+
+==== narrowed-predicate summary for t12comp_det_cont.py 
+predicate calls 24130; original vs re-implementation mismatches 0; old predicate fired 17414, new fires 17414; freed (old yes, new no) 0
+recorded survivors/failures (kind, previously pre-empted by the old predicate): {('survivor', False): 56}

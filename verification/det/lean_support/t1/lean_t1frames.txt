@@ -1,0 +1,111 @@
+/-- The T1 frames of `E01` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E01 : T1ClosedD E01 [] := by
+  native_decide
+
+/-- The T1 frames of `E01ᵀ` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E01T : T1ClosedD E01ᵀ [] := by
+  native_decide
+
+/-- The T1 frames of `E02` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E02 : T1ClosedD E02 [] := by
+  native_decide
+
+/-- The T1 frames of `E02ᵀ` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E02T : T1ClosedD E02ᵀ [] := by
+  native_decide
+
+/-- The T1 frames of `E03` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E03 : T1ClosedD E03 [] := by
+  native_decide
+
+/-- The T1 frames of `E03ᵀ` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E03T : T1ClosedD E03ᵀ [] := by
+  native_decide
+
+/-- The T1 frames of `E05` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E05 : T1ClosedD E05 [] := by
+  native_decide
+
+/-- The T1 frames of `E05ᵀ` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E05T : T1ClosedD E05ᵀ [] := by
+  native_decide
+
+/-- The T1 frames of `E06` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E06 : T1ClosedD E06 [] := by
+  native_decide
+
+/-- The T1 frames of `E06ᵀ` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E06T : T1ClosedD E06ᵀ [] := by
+  native_decide
+
+/-- The T1 frames of `E07` (144 frames, 33 without containment, 0 exceptional). -/
+theorem t1ClosedD_E07 : T1ClosedD E07 [] := by
+  native_decide
+
+/-- The T1 frames of `E07ᵀ` (144 frames, 33 without containment, 0 exceptional). -/
+theorem t1ClosedD_E07T : T1ClosedD E07ᵀ [] := by
+  native_decide
+
+/-- The T1 frames of `E08` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E08 : T1ClosedD E08 [] := by
+  native_decide
+
+/-- The T1 frames of `E08ᵀ` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E08T : T1ClosedD E08ᵀ [] := by
+  native_decide
+
+/-- The T1 frames of `E16` (144 frames, 26 without containment, 0 exceptional). -/
+theorem t1ClosedD_E16 : T1ClosedD E16 [] := by
+  native_decide
+
+/-- The T1 frames of `E16ᵀ` (144 frames, 26 without containment, 0 exceptional). -/
+theorem t1ClosedD_E16T : T1ClosedD E16ᵀ [] := by
+  native_decide
+
+/-- The T1 frames of `E09` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E09 : T1ClosedD E09 [] := by
+  native_decide
+
+/-- The T1 frames of `E09ᵀ` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E09T : T1ClosedD E09ᵀ [] := by
+  native_decide
+
+/-- The T1 frames of `E11` (504 frames, 98 without containment, 0 exceptional). -/
+theorem t1ClosedD_E11 : T1ClosedD E11 [] := by
+  native_decide
+
+/-- The T1 frames of `E11ᵀ` (504 frames, 98 without containment, 0 exceptional). -/
+theorem t1ClosedD_E11T : T1ClosedD E11ᵀ [] := by
+  native_decide
+
+/-- The T1 frames of `E12` (3945 frames, 934 without containment, 0 exceptional). -/
+theorem t1ClosedD_E12 : T1ClosedD E12 [] := by
+  native_decide
+
+/-- The T1 frames of `E12ᵀ` (3945 frames, 934 without containment, 0 exceptional). -/
+theorem t1ClosedD_E12T : T1ClosedD E12ᵀ [] := by
+  native_decide
+
+/-- The T1 frames of `E13` (1485 frames, 306 without containment, 0 exceptional). -/
+theorem t1ClosedD_E13 : T1ClosedD E13 [] := by
+  native_decide
+
+/-- The T1 frames of `E13ᵀ` (0 frames, 0 without containment, 0 exceptional). -/
+theorem t1ClosedD_E13T : T1ClosedD E13ᵀ [] := by
+  native_decide
+
+/-- The T1 frames of `E14` (1485 frames, 265 without containment, 0 exceptional). -/
+theorem t1ClosedD_E14 : T1ClosedD E14 [] := by
+  native_decide
+
+/-- The T1 frames of `E14ᵀ` (1485 frames, 301 without containment, 0 exceptional). -/
+theorem t1ClosedD_E14T : T1ClosedD E14ᵀ [] := by
+  native_decide
+
+/-- The T1 frames of `E15` (3942 frames, 810 without containment, 0 exceptional). -/
+theorem t1ClosedD_E15 : T1ClosedD E15 [] := by
+  native_decide
+
+/-- The T1 frames of `E15ᵀ` (3942 frames, 810 without containment, 0 exceptional). -/
+theorem t1ClosedD_E15T : T1ClosedD E15ᵀ [] := by
+  native_decide

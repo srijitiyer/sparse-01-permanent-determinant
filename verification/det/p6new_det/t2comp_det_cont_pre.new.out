@@ -1,0 +1,5 @@
+tried 1632 configurations; survivors (not preempted): 0
+
+==== narrowed-predicate summary for t2comp_det_cont_pre.py 
+predicate calls 612; original vs re-implementation mismatches 0; old predicate fired 514, new fires 514; freed (old yes, new no) 0
+recorded survivors/failures (kind, previously pre-empted by the old predicate): {}

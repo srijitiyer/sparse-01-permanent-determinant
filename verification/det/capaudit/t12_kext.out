@@ -1,0 +1,26 @@
+=== t12_surv_pre.py old
+outside attachments of survivors (host vertices of padding): {(902,): 4, (): 60}
+survivors whose whole graph is the local picture: 60
+
+[capaudit] predicate=old; survivors by k = |W1|: {4: 26, 5: 36, 6: 2}
+[capaudit] finite survivors (whole graph = local picture): 60; worst exact |det|/(class bound * Psi) = 0.26050
+[capaudit] non-finite survivors by (k, carriers of the outside): {(4, (902,)): 2, (6, (902,)): 2}
+=== t12_surv_pre.py new
+outside attachments of survivors (host vertices of padding): {(902,): 4, (): 60}
+survivors whose whole graph is the local picture: 60
+
+[capaudit] predicate=new; survivors by k = |W1|: {4: 26, 5: 36, 6: 2}
+[capaudit] finite survivors (whole graph = local picture): 60; worst exact |det|/(class bound * Psi) = 0.26050
+[capaudit] non-finite survivors by (k, carriers of the outside): {(4, (902,)): 2, (6, (902,)): 2}
+=== t2comp_det_cont_pre.py old
+tried 2324 configurations; survivors (not preempted): 0
+
+[capaudit] predicate=old; survivors by k = |W1|: {}
+[capaudit] finite survivors (whole graph = local picture): 0; worst exact |det|/(class bound * Psi) = 0.00000
+[capaudit] non-finite survivors by (k, carriers of the outside): {}
+=== t2comp_det_cont_pre.py new
+tried 2324 configurations; survivors (not preempted): 0
+
+[capaudit] predicate=new; survivors by k = |W1|: {}
+[capaudit] finite survivors (whole graph = local picture): 0; worst exact |det|/(class bound * Psi) = 0.00000
+[capaudit] non-finite survivors by (k, carriers of the outside): {}

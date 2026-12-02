@@ -1,0 +1,12 @@
+locally valid halves (no leaf, no containment): 4180
+  ... and no local cut vertex / bridge: 3566
+  ... and no local P5/P6: 1689
+   K2/M8 k=1 w1low                   8   (no P5/P6: 6)
+   K2/M8 k=2 w1low                  12   (no P5/P6: 9)
+   K2/M8 k=>=3 w1low                 1   (no P5/P6: 1)
+   other k=1 w1high                141   (no P5/P6: 48)
+   other k=1 w1low                 385   (no P5/P6: 148)
+   other k=2 w1high                365   (no P5/P6: 122)
+   other k=2 w1low                 988   (no P5/P6: 411)
+   other k=>=3 w1high              421   (no P5/P6: 209)
+   other k=>=3 w1low              1245   (no P5/P6: 735)

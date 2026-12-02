@@ -1,0 +1,4 @@
+checked 3963444 local configurations, 3751364 preempted by a good 4-cycle; worst factor 0.76248
+[capaudit] L-even branch, ADJ=1 YMEM=1, a, b <= 8: 224s
+   worst by L: {4: 0.76248, 6: 0.6253}
+   top (L, a, b): [((4, 4, 4), 0.76248), ((4, 3, 5), 0.75375), ((4, 4, 5), 0.71765), ((4, 3, 6), 0.70892), ((4, 5, 5), 0.69961), ((4, 6, 6), 0.69958)]

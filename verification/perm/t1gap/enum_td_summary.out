@@ -1,0 +1,11 @@
+C4 (M=1v-nonmember)                      49
+C4 (M=5v-nonmember)                      450
+C4 (M=7v-nonmember)                      882
+C4 (M=C6)                                200
+C4 (M=K2)                                25
+C4 (M=theta333)                          392
+P4* (M=C6)                               76
+gluings                                  2606
+not T1 (fewer than 3 high)               532
+P4* sides for M = C6 : {"[('C6', 'M')]", "[('C6', 'M'), ('C6', 'other')]"}
+max T1 over survivors: None

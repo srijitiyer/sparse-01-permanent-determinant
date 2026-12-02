@@ -1,0 +1,25 @@
+=== reproduction: L 1..4, a,b 3..6, narrowed predicate
+checked 1162850 local configurations, 951129 preempted by a good 4-cycle; worst factor 0.98017
+[capaudit] L in 1..4, a, b in 3..6, predicate narrowed (current); 77s
+   L=1 a,b <= 6   : worst 0.98017
+   L=2 a,b <= 6   : worst 0.96864
+   L=3 a,b <= 6   : worst 0.82342
+   L=4 a,b <= 6   : worst 0.84105
+   worst per (L, a, b) with max(a, b) >= 7, top 8: []
+=== extension: L 1..6, a,b 3..8, narrowed predicate
+checked 7227786 local configurations, 6043853 preempted by a good 4-cycle; worst factor 0.98017
+[capaudit] L in 1..6, a, b in 3..8, predicate narrowed (current); 469s
+   L=1 a,b <= 6   : worst 0.98017
+   L=1 max(a,b) >= 7: worst 0.79854
+   L=2 a,b <= 6   : worst 0.96864
+   L=2 max(a,b) >= 7: worst 0.87470
+   L=3 a,b <= 6   : worst 0.82342
+   L=3 max(a,b) >= 7: worst 0.65766
+   L=4 a,b <= 6   : worst 0.84105
+   L=4 max(a,b) >= 7: worst 0.71733
+   L=5 a,b <= 6   : worst 0.67528
+   L=5 max(a,b) >= 7: worst 0.53934
+   L=6 a,b <= 6   : worst 0.68974
+   L=6 max(a,b) >= 7: worst 0.58828
+   worst per (L, a, b) with max(a, b) >= 7, top 8: [((2, 4, 7), 0.8747), ((2, 4, 8), 0.84972), ((2, 5, 7), 0.84972), ((2, 5, 8), 0.82974), ((2, 6, 7), 0.82974), ((2, 7, 7), 0.81375), ((2, 6, 8), 0.81375), ((2, 3, 7), 0.80691)]
+   ratio worst(L+2,a,b)/worst(L,a,b) for L >= 3: min 0.82009 max 0.82009  (mu theta)^-2 = 0.82009

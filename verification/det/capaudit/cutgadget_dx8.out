@@ -1,0 +1,14 @@
+det |Z|= 6 [2, 2, 2, 2, 2, 2]: worst refined gadget 0.97416 ok 
+det |Z|= 8 [2, 2, 2, 2, 2, 2, 3, 3]: worst refined gadget 0.98934 ok 
+det |Z|=10 [2, 2, 2, 2, 2, 2, 3, 3, 3, 3]: worst refined gadget 0.86461 ok 
+det |Z|=12 [2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3]: worst refined gadget 0.83749 ok 
+det |Z|=12 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3]: worst refined gadget 0.84589 ok 
+det |Z|=14 [2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3]: worst refined gadget 0.85911 ok 
+det |Z|=14 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3]: worst refined gadget 0.85907 ok 
+det |Z|=10 [1, 2, 2, 2, 2, 2, 2, 2, 3, 4]: worst refined gadget 0.90880 ok 
+det |Z|=10 [2, 2, 2, 2, 2, 2, 2, 2, 4, 4]: worst refined gadget 0.89336 ok 
+det |Z|=14 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4]: worst refined gadget 0.85907 ok 
+det |Z|=16 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 4, 4]: worst refined gadget 0.83186 ok 
+det |Z|=10 [2, 2, 2, 2, 2, 2, 3, 3, 3, 3]: worst refined gadget 0.79876 ok 
+det: finite cluster graphs (no outside edge): 128, worst exact |det|/target 0.00000
+[capaudit] cutgadget: 20s

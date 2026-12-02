@@ -1,0 +1,278 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\pmat}{\operatorname{pm}}
+\newcommand{\cE}{\mathcal E}
+\title{Permanents and determinants of sparse $0$-$1$ matrices:\\ the conjectures of Ara\'ujo--Balogh--Wang and Bruhn--Rautenbach}
+\author{Srijit Iyer}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that every $C_4$-free bipartite graph with $n$ vertices in each class and $e$ edges has at most
+$2^{\,n-e/3}\,24^{(e-2n)/7}$ perfect matchings. Equality holds for disjoint unions of $6$-cycles and Heawood graphs. In particular, a $0$-$1$ matrix of order $n$ with at most $3n$ ones and no $2\times 2$ all-ones submatrix has permanent at most $24^{n/7}$. This proves a conjecture of Ara\'ujo, Balogh and Wang. Extending the induction with a containment rule, a spectral bound for regular matrices and a row-subtraction rule for $4$-cycles, we also show $|\det A|\le2^{\,n-e/3}24^{(e-2n)/7}$ for every $0$-$1$ matrix $A$ of order $n$ with $e$ ones. In particular $\det A\le24^{n/7}$ when $A$ has at most $3n$ ones, which proves a conjecture of Bruhn and Rautenbach.
+
+The bound also gives $\pmat(G)\le 1.9679^{\,n}$ for $4$-regular $C_4$-free bipartite graphs. The proof is an induction on a multiplicative potential with a finite exceptional set, and several steps are computer-assisted. Both bounds, with all of their finite checks, have been formally verified in Lean~4 with Mathlib.
+\end{abstract}
+
+\section{Introduction}
+Bruhn and Rautenbach~\cite{BR} conjectured that the determinant of a $0$-$1$ matrix of order $n$ with at most $3n$ non-zero entries is at most $24^{n/7}$. The value $24$ is the determinant, and also the permanent, of the incidence matrix of the Fano plane.
+
+Ara\'ujo, Balogh and Wang~\cite{ABW} proved that a $C_4$-free balanced bipartite graph with $2n$ vertices and $n+k$ edges has at most $2^{k/3}$ perfect matchings. This bound is tight for disjoint $6$-cycles. They conjectured~\cite[Conjecture~2]{ABW} that a $C_4$-free $0$-$1$ matrix with at most $3n$ ones has permanent at most $24^{n/7}$, and they remarked that a variant of their method might solve this.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a $C_4$-free bipartite graph with classes of size $n$ and with $e$ edges. Then
+\[\pmat(G)\;\le\;2^{\,n-e/3}\;24^{(e-2n)/7},\]
+with equality for disjoint unions of $C_6$'s and Heawood graphs.
+\end{theorem}
+
+\begin{corollary}[Conjecture~2 of \cite{ABW}]\label{cor}
+If $A\in\{0,1\}^{n\times n}$ is $C_4$-free and has at most $3n$ ones, then $\operatorname{perm}(A)\le 24^{n/7}$.
+\end{corollary}
+
+\begin{proof}
+The bound of Theorem~\ref{thm:main} equals $24^{n/7}(2\cdot 24^{-3/7})^{\,n-e/3}$. Since $2\cdot24^{-3/7}<1$, it is at most $24^{n/7}$ when $e\le3n$.
+\end{proof}
+
+\paragraph{Remarks.}
+\begin{itemize}
+\item At $e=2n$ the bound of Theorem~\ref{thm:main} coincides with the bound of~\cite{ABW}. For every $e>2n$ it is smaller.
+\item For $4$-regular graphs it gives $(24^{2/7}2^{-1/3})^n\approx1.9679^n$. The incidence graph of $\mathrm{PG}(2,3)$ gives $3852^{1/13}\approx1.887$, and Br\'egman's bound gives $24^{1/4}\approx2.213$.
+\item The exponent is linear in $(n,e)$, and both $C_6$ and the Heawood graph are tight. So the exchange rate between missing and surplus edges is forced, and this is the main difficulty for rows of weight $\ge4$.
+\end{itemize}
+
+\section{The potential}
+All graphs are finite, bipartite and $C_4$-free. Fix the constants
+\[\mu=24^{1/14},\quad \theta=\tfrac{22}{25},\quad \theta_0=108^{-1/42}=(2\mu^{-6})^{1/6}\approx0.89451,\quad c^\ast=\frac{\mu^2}{3\theta^4}\approx0.87523,\]
+and put $\psi(d)=\theta^{3-d}$ for $d\le3$ and $\psi(d)=\theta_0^{3-d}$ for $d\ge4$. Set
+\[\Psi(H)=\mu^{|V(H)|}\prod_{v}\psi(\deg v),\qquad h(H)=\pmat(H)/\Psi(H).\]
+Write $D(H)=\sum_v(3-\deg v)=6n-2e$. Since $\theta\le\theta_0$, we have $\Psi(H)\le\mu^{|V|}\theta_0^{D(H)}$, and $\mu^{2n}\theta_0^{6n-2e}=2^{n-e/3}24^{(e-2n)/7}$.
+
+\paragraph{Classes.} Let $\mathcal C_1$ be the class of connected graphs with a vertex of degree at most $2$, and $\mathcal C_2$ the class of connected graphs of minimum degree at least $3$. The \emph{class bound} is $b(H)=c^\ast$ on $\mathcal C_1$ and $b(H)=1$ on $\mathcal C_2$.
+
+\begin{theorem}\label{thm:B}
+Let $\cE$ be the set of $15$ graphs in Table~\ref{tab:E}. Then:
+\begin{itemize}
+\item every connected $H\notin\cE$ satisfies $h(H)\le b(H)$;
+\item every $H\in\cE$ satisfies $\pmat(H)\le\mu^{|V|}\theta_0^{D(H)}$.
+\end{itemize}
+\end{theorem}
+
+Theorem~\ref{thm:main} follows by taking the product over components.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rrrll}\toprule
+$|V|$ & $\pmat$ & $h$ & graph6 & degrees\\\midrule
+2 & 1 & 1.0590 & \texttt{A\_} & 11\\
+6 & 2 & 1.1031 & \texttt{EqCg} ($C_6$) & 222222\\
+8 & 3 & 1.0508 & \texttt{GqOOPK} ($\theta(3,3,3)$) & 33222222\\
+8 & 2 & 0.9046 & \texttt{GqC\_GS} ($C_8$) & 22222222\\
+8 & 2 & 0.9046 & \texttt{GqOOPC} ($M_8$) & 32222221\\
+10 & 4 & 0.9194 & \texttt{IqP?\_OCGw} ($\theta(3,3,3,3)$) & 4422222222\\
+10 & 4 & 0.8898 & \texttt{IqOO\_OdG\_} & 3333222222\\
+10 & 3 & 0.8760 & \texttt{IqP?\_OCGW} & 4322222221\\
+12 & 4 & 0.9423 & \texttt{KsP?OG\_?G\_\_W} & 332222222222\\
+12 & 5 & 0.9122 & \texttt{KsP?OG\_?G\_\_Y} & 333322222222\\
+12 & 5 & 0.9122 & \texttt{KsP?OOCG`AAC} & 333322222222\\
+14 & 8 & 0.9269 & \texttt{MsP?OOC@@CCGCGCC?} & 33333322222222\\
+14 & 6 & 0.9125 & \texttt{MsPA?OC?`??@C@?[?} & 43322222222222\\
+14 & 6 & 0.8977 & \texttt{MsP?OG\_G?@?ACB?o?} & 33332222222222\\
+16 & 9 & 0.8836 & \texttt{Os`AA?C?\_AC??@C?`?O@o} & 4433222222222222\\\bottomrule
+\end{tabular}
+\caption{The exceptional set $\cE$, with $h$ the potential ratio. All members lie in $\mathcal C_1$, and $h(H)>c^\ast$ for each. $M_8$ is $C_6$ with a pendant path of length $2$.}\label{tab:E}
+\end{table}
+
+\section{Identities}
+A \emph{thread} is a maximal path whose interior vertices have degree $2$; its interior is $P=p_1\cdots p_L$ and its ends are $p_0$ and $q$. The following identities are elementary. We also checked each one by brute force on thousands of random graphs.
+\begin{enumerate}[label=(I\arabic*)]
+\item\label{I1} \emph{Vertex expansion.} $\pmat(H)=\sum_{w\in N(v)}\pmat(H-v-w)$.
+\item\label{I2} \emph{Edge averaging.} $\pmat(H)=\frac1{d-1}\sum_{w\in N(u)}\pmat(H-uw)$, where $d=\deg u\ge2$.
+\item\label{I3} \emph{Threads.} If $L$ is odd, $\pmat(H)=\pmat(H-P-p_0)+\pmat(H-P-q)$. If $L$ is even, $\pmat(H)=\pmat(H-P)+\pmat(H-P-p_0-q)$.
+\item\label{I4} \emph{Loops.} If $p_0=q$, then $\pmat(H)=2\pmat(H-P-p_0)$.
+\item\label{I5} \emph{Parallel threads.} Let $k$ threads with even interiors join $p_0$ and $q$, and let $I$ be the union of the interiors. Then $\pmat(H)=\pmat(H-I)+k\,\pmat(H-I-p_0-q)$. Two odd threads give $\pmat(H)=2\pmat(H-I-p_0-q)$.
+\item\label{I6} \emph{Cuts.} For an edge cut $F$ between sides $S$ and $T$,
+\[\pmat(H)=\sum_{U}\pmat(H[S]-V(U))\,\pmat(H[T]-V(U)),\]
+summed over the matchings $U\subseteq F$.
+\end{enumerate}
+
+Each operation changes $\Psi$ by an explicit factor:
+\begin{itemize}
+\item $\mu^{-1}$ for each deleted vertex;
+\item $\psi(d)^{-1}$ for a deleted vertex of degree $d$;
+\item $\theta$ or $\theta_0$ for each edge lost by a surviving vertex of degree $\le3$ or $\ge4$, respectively.
+\end{itemize}
+In a bipartite graph no surviving vertex loses two edges when an adjacent pair is deleted. Hence every factor depends only on the degrees of the deleted vertices and of their neighbours.
+
+\section{The induction}
+Let $H$ be a counterexample to Theorem~\ref{thm:B} with $|V|+|E|$ minimal. Every smaller graph satisfies $h\le\prod_{\text{comp. }Y}b'(Y)$, where $b'(Y)=h(Y)$ for $Y\in\cE$ and $b'(Y)=b(Y)$ otherwise. We apply the first applicable rule among those below. In each case the identity, the factors of the children, and their bounds give $h(H)\le b(H)$, which is a contradiction.
+
+\subsection{Rules for $\mathcal C_1$ (target $c^\ast$)}
+\begin{enumerate}[label=P\arabic*.]
+\item a vertex of degree $1$;
+\item $H$ is a cycle ($C_6,C_8\in\cE$; for $m\ge5$, $h(C_{2m})\le 0.742<c^\ast$);
+\item a bridge; or a cut vertex (then $\pmat$ factors through it, each side meets it in at least two edges, and the factor is at most $1.1031^2\theta_0^4<0.78$);
+\item a cut of at most three edges whose outside ends all have degree $\ge3$, separating an exceptional side $Z\notin\{K_2,M_8\}$, with at most two outside ends (three allowed when $Z=C_6$); identity~\ref{I6};
+\item a loop thread;
+\item two or more threads of length $2$ with the same ends $p_0,q$: rule~\ref{I3} on one of them, $P$. The other $J\ge1$ threads become $K_2$ components of $H-P-p_0-q$, each at the exact cost $\mu^{-2}\theta^{-2}$ (this includes $h(K_2)$). $H-P$ is connected and keeps vertices of degree $2$, so its bound is $c^\ast$. Every other component of $H-P-p_0-q$ attaches to both $p_0$ and $q$; a member $C_6$, $\theta(3,3,3)$ or $\theta(3,3,3,3)$ there would receive one edge from each (by $C_4$-freeness) and fall under P4, a $K_2$ there would be another thread of length $2$; so all such components are bounded by $1$ (the largest remaining $h$ is $0.94232$), and by $0.90465$ when one of them contains a vertex that dropped to degree $1$. The factor is at most $0.96578$ for all $J$ and all degrees, except for $\theta(3,3,3)$ itself and for $J=1$ with ends of degree $3$ whose outer neighbours have degree $\ge3$, where P4 applies to the $C_6$ formed by the two threads;
+\item a thread (any thread), by~\ref{I3}. When the one-level factor exceeds $1$, the two-level certificate T1 or T2 below is used.
+\end{enumerate}
+
+\subsection{Rules for $\mathcal C_2$ (target $1$)}
+\begin{enumerate}[label=Q\arabic*.]
+\setcounter{enumi}{-1}
+\item cubic $H$: see Section~\ref{sec:cubic};
+\item bridges, and cuts as in P4;
+\item maximum degree $\ge6$: rule~\ref{I2} at a vertex of maximum degree;
+\item minimum degree $3$: rule~\ref{I1} at a degree-$3$ vertex having a neighbour of degree $\ge4$;
+\item minimum degree $\ge4$ with degrees $4$ and $5$ both present: rule~\ref{I1} at a degree-$4$ vertex adjacent to a degree-$5$ vertex. If $H$ is $5$-regular: rule~\ref{I1};
+\item $4$-regular: rule~\ref{I1} three times: at any vertex, then at a vertex that became degree $3$ in the previous step. Such a vertex has a neighbour of degree $4$: at the second step all its other neighbours have degree $4$, and at the third step at most one of them lost an edge, since two would form a $C_4$.
+\end{enumerate}
+
+These rules cover every graph. A graph in $\mathcal C_1$ that is not a cycle has a leaf, a loop thread (P5), or a thread with distinct ends (P7). A graph in $\mathcal C_2$ with both degree $3$ and degree $\ge4$ present has a degree-$3$ vertex adjacent to a vertex of degree $\ge4$.
+
+\section{Local inequalities}
+For each rule, $h(H)\le\sum_i w_i\,\rho_i\,b(C_i)$, where:
+\begin{itemize}
+\item $\rho_i=\Psi(C_i)/\Psi(H)$ is the factor of the $i$-th child;
+\item a child gets bound $c^\ast$ if some surviving vertex is forced down to degree $\le2$, and bound $1$ otherwise.
+\end{itemize}
+For bounding the factors, a surviving neighbour of degree $2$ behaves like one of degree $3$, and a neighbour of degree $\ge5$ like one of degree $4$. (A deleted vertex of degree $2$ costs more than one of degree $3$; the two-level steps below delete only thread ends, which have degree $\ge3$.) Factors decrease with the degrees of the deleted vertices, so degrees up to $7$ suffice. The worst cases, computed with $50$-digit arithmetic, are listed in Table~\ref{tab:loc}.
+
+\paragraph{Two-level certificates.} For a thread of length $1$ or $2$ whose ends have degree $3$ and whose other neighbours mostly have degree $\ge4$, the one-level factor is $2\mu^{-2}\theta_0^2=1.01631$. No potential that depends only on degrees can avoid this, so we expand once more.
+\begin{itemize}
+\item \emph{T1:} in each child, the end that dropped to degree $2$ lies on a thread. We either bound that child by its class bound, or apply~\ref{I3} to the whole of that thread and bound its children by their class bounds, whichever is smaller.
+\item \emph{T2:} the analogous step is applied inside $H-P$.
+\end{itemize}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lr}\toprule
+configuration & worst factor\\\midrule
+thread $L=1$, ends of degree $3$, one-level (when $\le1$) & $0.999961$\\
+T1 / T2 certificates & $\le0.95986$ / $\le0.90595$\\
+threads with an end of degree $\ge4$, any $L$ & $\le0.99678$\\
+threads with $L\ge3$ (including $L=4$ with adjacent ends) & $\le0.91131$\\
+loops / parallel threads (P6) & $\le0.794$ / $\le0.96578$\\
+leaf (with exceptional components) / bridge & $\le0.9525$ / $\le0.99212$\\
+Q2: degree $6,7,8$ & $\le0.9602,\ 0.9336,\ 0.9145$\\
+Q3: degree-$3$ vertex with a neighbour of degree $\ge4$ & $\le0.97603$\\
+Q4: degree-$4$ vertex with $1$--$4$ neighbours of degree $5$; $5$-regular & $\le0.9893$; $5/6$\\
+Q5: $4$-regular, one level / three levels & $1.04128$ / $\le0.99195$\\\bottomrule
+\end{tabular}
+\caption{Worst factors, relative to the class bound of $H$.}\label{tab:loc}
+\end{table}
+
+\section{Exceptional children}
+The local inequalities assume that no child component is exceptional. The remaining cases are handled as follows.
+\begin{enumerate}[label=(E\arabic*)]
+\item \emph{An exceptional connected child or grandchild.} In this case $H$ arises from a member of $\cE$ by a frame: a bounded set of new vertices attached in a way prescribed by the rule. We enumerated every frame for every configuration whose margin cannot absorb an exceptional child:
+\begin{itemize}
+\item leaves;
+\item threads of length $1$--$4$ with ends of degree up to $6$;
+\item T1/T2 grandchildren;
+\item the $\mathcal C_2$ rules;
+\item edge averaging;
+\item bridges and $2$-cuts between two members;
+\item parallel-thread gadgets and their grandchildren.
+\end{itemize}
+In all, about $26{,}000$ distinct graphs were checked exactly. None is a new exception, so $\cE$ is closed.
+\item \emph{A child splits with an exceptional component $Z$.} Every component meets the deleted set in at least two edges, since there are no bridges.
+\begin{itemize}
+\item If $Z$ is attached by at most three edges to thread ends, then P4 applies first. The one exception is $K_2$, which in this position forms a parallel thread, so P6 applies.
+\item If $Z$ is attached by at least four edges, the attachment capacities forced by $C_4$-freeness leave no failure.
+\item For an odd thread, a component of $H-P-p_0$ avoiding $q$ would attach only to $p_0$, a cut vertex (P3). So the child is connected: if it is exceptional, $H$ is a thread frame ($L\le3$), and for $L\ge5$ the factors absorb $h\le1.1031$.
+\item In T1/T2 grandchildren the certificates stay below $1$ when one component of a grandchild is exceptional with $h\le1.0834$ (T1) or $h\le1.0641$ (T2), the other components being bounded by their class bounds. Only $C_6$ exceeds this, and it is preempted by P4. Grandchildren with two exceptional components were enumerated exactly; each is preempted by an earlier rule. Moreover, the two grandchildren of one child never both have exceptional components. In T1 write $S=\{x,u,y\}$, $N(u)=\{x,w_1,w_2\}$, $N(y)=\{x,w_3,w_4\}$, and suppose $H-S-w_3$ and $H-S-w_4$ both have one (a connected exceptional grandchild is a frame). A component of $H-S-w_3$ avoiding $w_4$ has neighbourhood $\{u,w_3\}$ (no cut vertex), so $V-S-\{w_3,w_4\}=C\sqcup D\sqcup M$ with $w_1\in C$, $N(C)=\{u,w_3\}$, $w_2\in D$, $N(D)=\{u,w_4\}$, and every component of $M$ attached to both $w_3,w_4$. An outside vertex has at most two neighbours in a member ($C_4$-freeness, checked for each member), so an exceptional $C$ is cut off by at most three edges and P4 applies unless $C\in\{K_2,M_8\}$, which forces $\deg w_1\le3$; likewise for $C+w_3$ when $M=\emptyset$, and for $D$. Since at most one $w_i$ is low and members have even order, the only possibility is $M\ne\emptyset$ with $C$ the pendant $K_2$ of $C+M+w_3\in\{M_8,E_{11}\}$; then $C_4$-freeness forces parallel threads at $w_3$, so P6 applies. The remaining gluings ($2{,}606$) were checked exactly. Even without P6, these configurations give T1 at most $0.92658$.
+\item In $\mathcal C_2$, no member of $\cE$ can be a component of a child $H-v-w$: every vertex of degree $\le2$ of the member would need an edge to $\{v,w\}$, and by $C_4$-freeness $v$ (or $w$) meets at most one vertex of any pair at distance two in the member; this was checked for every member. The same holds for all descendants in Q5. There the deleted set $D$ ($|D|\le6$) induces a connected graph, so at most $2|D|+2\le14$ edges leave it. A component $Z$ needs $4|Z|-2e(Z)$ of them: $6$ for $K_2$, $12$ for $C_6$, $14$ for $\theta(3,3,3)$, and at least $16$ for every other member. By $C_4$-freeness a deleted vertex meets $C_6$ at most once, so $C_6$ gets at most $6$ edges. For $\theta(3,3,3)$ all $14$ would be needed, which would make $G$ a $4$-regular $C_4$-free graph on $7+7$ vertices; no such graph exists. For $K_2$, any edge inside $D$ closes a $C_4$ through it.
+\end{itemize}
+\item \emph{Rule P4 itself.} The side $Z$ is computed exactly, and the outside endpoints may be adjacent to each other. Every piece of the other side may carry exceptional components, at most $\lfloor\text{boundary}/2\rfloor$ of them. In the term that uses no cut edge, the other side is connected (there is no bridge). It is exceptional only when $H$ joins two members by at most three edges, which was checked exactly. All allowed patterns close: $C_6$ at $0.97416$, $\theta(3,3,3)$ at $0.96055$, every other member at most $0.90881$ (a single cut edge is a bridge, rule P3). As further exact checks: $132$ graphs from three pieces joined through two connectors, and $790$ graphs from $C_6$ joined to a member by three edges.
+\end{enumerate}
+
+\section{The cubic case}\label{sec:cubic}
+Let $G$ be cubic. A cubic bipartite graph has no bridge.
+\begin{itemize}
+\item \emph{$G$ has a $2$-edge cut.} Identity~\ref{I6} and Theorem~\ref{thm:B} give $\pmat(G)<0.645\,\mu^{2n}$.
+\item \emph{$G$ is $3$-edge-connected.} Each child $G-u-v_i$ is connected and has exactly four vertices of degree $2$. The only member of $\cE$ of deficiency $4$ is $K_2$, so $\pmat(G-u-v_i)\le c^\ast\mu^{2n-2}\theta^4=\mu^{2n}/3$, and $\pmat(G)\le 24^{n/7}$.
+\item \emph{Equality} requires $h(G-u-v_i)=c^\ast$ for all $i$. The only graph with $h=c^\ast$ is the Heawood graph minus two adjacent vertices, so $G$ is the Heawood graph.
+\end{itemize}
+
+\section{Determinants}\label{sec:det}
+\begin{theorem}\label{thm:det}
+Every $A\in\{0,1\}^{n\times n}$ with $e$ ones satisfies $|\det A|\le2^{\,n-e/3}\,24^{(e-2n)/7}$. In particular $\det A\le24^{n/7}$ whenever $e\le3n$.
+\end{theorem}
+We prove the analogue of Theorem~\ref{thm:B} for $|\det|$ and all bipartite supports, with the same potential, the same class bounds, and an exceptional set $\cE_{\det}$ of $14$ graphs. These are the members of $\cE$ except $C_8$ ($\det=0$) and one $12$-vertex member ($|\det|=3$), together with one $10$-vertex graph with $4$-cycles (degrees $2^63^4$, $|\det|=4$). The two removed members satisfy the class bound directly. Every identity of Section~3 becomes an inequality for $|\det|$ by Laplace expansion. Identity~\ref{I2} is exact, and the local factors depend only on bipartiteness. Four new rules handle $4$-cycles.
+
+\paragraph{Spectral lemma.} If every row and column of $A$ has $d\ge2$ ones, then $|\det A|\le\bigl(d^{1/q}(d-1)^{(q-1)/(2q)}\bigr)^n$ with $q=d^2-d+1$.
+\emph{Proof.} The eigenvalues $s_i$ of $AA^{T}$ lie in $[0,d^2]$, with $\sum s_i=dn$ and $\sum s_i^2\ge n(2d^2-d)$, since codegrees are integers. The quadratic $p$ interpolating $\log$ at $d-1$ (twice) and at $d^2$ satisfies $\log\le p$ on $(0,d^2]$, because $\log'''>0$, and its leading coefficient is negative. Hence $\sum\log s_i\le n\,\mathbb E_\pi\log$ for the two-point law $\pi$ on $\{d-1,d^2\}$ with weights $(q-1)/q$ and $1/q$.
+
+For $d=3$ the rate is $24^{1/7}$, with equality for Fano. For $4\le d\le8$ it is below $\mu^2\psi(d)^2=\mu^2\theta_0^{6-2d}$, checked by exact integer powers. For $d\ge9$ it is at most $9^{1/73}\sqrt{d-1}$, which is below $3$ at $d=9$ and grows by a factor of at most $\sqrt{9/8}$ per unit of $d$, while $\mu^2\psi(d)^2$ equals $6$ at $d=9$ and grows by the factor $\theta_0^{-2}\approx1.2498$. So a regular component of degree $d\ge3$ satisfies $|\det|\le\Psi$ directly. (For $n=d^2-d+1$ this is Ryser's bound~\cite{Ry}; the moment argument gives the rate of disjoint unions of projective planes for every $n$. We do not claim novelty for this lemma.) This replaces Section~\ref{sec:cubic} and rule Q5.
+
+\paragraph{Containment rule.} If $N(x)\subseteq N(y)$ for distinct vertices $x,y$ on the same side with $|N(x)|=a\ge2$, replace row $y$ by $y-x$. The result is a $0$-$1$ matrix with the same determinant and $a$ fewer ones. Its potential is at most $\theta_0^{2a}\Psi(H)$, and it has at most $a+1$ components, each of bound at most $h(C_6)=1.1031$. So the ratio is at most $1.1031^{a+1}\theta_0^{2a}\le0.859<c^\ast$.
+
+\paragraph{Cut vertices.} If $v$ is a cut vertex of a bridgeless graph, $\det H$ is a product of determinants of the two sides, one of them with $v$. Each side meets $v$ in at least two edges, so the ratio is at most $1.1031^2\theta_0^4<0.78$.
+
+\paragraph{The $4$-cycle rule and Rule V.} Rows $r_1,r_2$ sharing $t\ge2$ columns give
+\[|\det A|\le\sum_{c\in N(r_1)\triangle N(r_2)}|\det(A-r_2-c)|,\]
+by subtracting $r_1$ from $r_2$ and expanding. This closes for the degree and overlap triples $(3,3,2)$, $(4,4,3)$, $(4,5,3)$, $(4,6,3)$, $(5,5,4)$, $(5,6,4)$, $(6,6,4)$ and $(6,6,5)$. Triples with $t=\min(\deg r_1,\deg r_2)$ are covered by containment.
+
+If a row $r$ and a column $c$ separate $H$ into $Z\cup Y$ with $Z$ balanced, then
+\[\det H=\det Z\cdot\det(Y+r+c)+\det(Z+r+c)^{\circ}\cdot\det Y,\]
+where ${}^\circ$ means the $(r,c)$ entry is set to $0$.
+
+\paragraph{Order of the rules.} The order is:
+\begin{itemize}
+\item leaves, containment, bridges, cut vertices, regular components;
+\item in $\mathcal C_1$, the rules P2--P7;
+\item in $\mathcal C_2$, Q1, then the $4$-cycle rule, then Q2--Q4.
+\end{itemize}
+The $4$-cycle rule subtracts the row of smaller degree and expands the row of larger degree. If a child of the $4$-cycle rule splits off an exceptional component together with a non-empty remainder, Rule V is applied at that row and column instead. In $\mathcal C_1$ only containment and the earlier rules are used to exclude configurations, so the general $4$-cycle rule is never needed there.
+
+\paragraph{Verification.} With $4$-cycles allowed, every check of Sections~4--6 was rerun:
+\begin{itemize}
+\item split children: $1{,}162{,}850$ configurations, worst $0.980$;
+\item the cut rule, now allowing adjacent outside endpoints: $C_6$ at $0.97416$, $\theta(3,3,3)$ at $0.98934$, every other member at most $0.90881$. Configurations in which the outside endpoints send a single edge to the rest of the graph are excluded, since that edge is a bridge; without this exclusion $\theta(3,3,3)$ would reach $1.00074$;
+\item T1/T2 grandchildren with one or two exceptional components: none survives the earlier rules except finite graphs, which have ratio $0.26$;
+\item T1 with exceptional components in both grandchildren of one child: with $4$-cycles allowed this can happen (a vertex may meet a member in up to $6$ vertices without triggering containment), but every configuration closes. The worst value is $0.92658$, attained by an explicit $32$-vertex graph, with or without P6;
+\item rule P6 (one of several parallel threads of length~$2$): worst $0.97696$, with the same two exceptions as for the permanent ($\theta(3,3,3)$ itself, and the $C_6$ case handled by the cut rule); every configuration that the narrower P6 no longer pre-empts ($13{,}495$ split-child configurations) closes, worst $0.969$;
+\item an audit of every capped enumeration (degrees, thread lengths, numbers of attachments): each cap is either natural or covered by a monotone factor, and the extended runs reproduce the worst values above; the one binding cap (attachments of a T1 grandchild vertex to exceptional pieces) was lifted to the full side size, which adds only finite survivors (ratio $0.26$) and bridges;
+\item the closure: $1.14$ million candidate parents, no new member;
+\item Rule V in $\mathcal C_2$: worst $0.591$;
+\item every graph made of members plus one row and one column in $\mathcal C_2$: $776$ graphs, worst $0.590$.
+\end{itemize}
+Annealing searches on orders $\le12$ found no matrix beating the bound. An independent implementation of the full rule order was run on about $6\times10^5$ graphs. On those graphs, every rule step closed or was one of the enumerated frame cases.
+
+\section{Verification}
+The exceptional tests use exact integer arithmetic, comparing $42$nd powers. The local factors use $40$--$60$ digit arithmetic.
+
+\paragraph{Formal verification.} Theorems~\ref{thm:main} and~\ref{thm:det}, and with them Conjecture~2 of~\cite{ABW} and the conjecture of Bruhn and Rautenbach, have been formalized in Lean~4 (v4.19.0) with Mathlib; see the ancillary files. The permanent part has $49$ modules (about $30{,}000$ lines), and the determinant part has $40$ further modules (about $17{,}000$ lines). The formal statements say the following. For every $n$ and every matrix $A\in\mathbb N^{n\times n}$ whose entries are at most $1$ and which has no $2\times2$ submatrix of non-zero entries, $\mathrm{perm}(A)^{21}\,2^{7e}\,24^{3(2n-e)_+}\le2^{21n}\,24^{3(e-2n)_+}$, where $e$ is the number of ones and $\mathrm{perm}$ is Mathlib's \texttt{Matrix.permanent}. For every $A\in\mathbb Z^{n\times n}$ with entries in $\{0,1\}$, the same inequality holds with $|\det A|$ (Mathlib's \texttt{Matrix.det}) in place of $\mathrm{perm}(A)$. Both are proved equivalent to the real-exponent forms, and the corollaries $\mathrm{perm}(A)^7\le24^n$ and $|\det A|^7\le24^n$ for $e\le3n$ are derived from them. The proofs contain no unproved steps. They use Lean's standard axioms and \texttt{Lean.ofReduceBool}: $207$ finite checks for the permanent and $136$ more for the determinant, over the exceptional sets (frames, cut gadgets, joins of two members), are evaluated by \texttt{native\_decide}.
+
+The formalization follows the rules of this paper. For the permanent, it bounds the two grandchildren of a T1 child jointly, and it treats parallel threads of length~$2$ exactly as in rule P6 above. For the determinant, it applies the containment rule first and then needs less than Section~\ref{sec:det}. Graphs without $4$-cycles follow from the permanent bound, since $|\det|\le\mathrm{perm}$. The spectral lemma is used only for $d\in\{3,4\}$. In $\mathcal C_2$, a degree count shows that no member of $\cE_{\det}$ can be a component of a child of Q2--Q4, so the $4$-cycle rule and Rule~V are not used. In $\mathcal C_1$, no vertex of degree $2$ lies on a $4$-cycle. Split children are handled by a finite list of the ways $C_6$ and $\theta(3,3,3)$ can be attached without a containment, and the two grandchildren of a T1 child are bounded jointly. The large enumerations listed above are replaced by these arguments and by frame checks for each rule. The formalization also makes explicit three points that are implicit above. Threads of length~$3$ with two exceptional children need frame checks. In the cut rule, configurations with a bridge are excluded. Finally, $192$ joins of two members have an exceptional permanent but a non-exceptional determinant, which the check computes exactly.
+
+The seeds of $\cE$ come from exhaustive enumeration of connected $C_4$-free bipartite graphs:
+\begin{itemize}
+\item all subcubic graphs with at most $18$ vertices ($218{,}555$ graphs on $18$ vertices);
+\item maximum degree $4$, at most $16$ vertices;
+\item maximum degree $6$, at most $14$ vertices.
+\end{itemize}
+All $141{,}047$ enumerated graphs satisfy Theorem~\ref{thm:main}, with equality only for $C_6$ and the Heawood graph.
+
+Hill-climbing searches found no violation of Theorem~\ref{thm:B}. The closest non-member has ratio $0.99315$, apart from the equality graph in Section~\ref{sec:cubic}.
+
+Two independent re-implementations checked the identities, the local tables, the cut rule and the frame enumerations, and agreed with all of them. The second worked only from the written proof: it re-derived $\cE$, confirmed it by exhaustive enumeration of all connected $C_4$-free bipartite graphs with at most $16$ vertices, recomputed the local tables in rigorous interval arithmetic, and ran the full rule order on about $10^5$ graphs. It identified several frame families missing from the first version; these were enumerated, with no new exception. It also tested about $1.7$ million further graphs and found no violation.
+
+The programs, the data, a script that reruns every check, and the Lean files are in the ancillary files of this submission.
+
+\paragraph{Acknowledgement.} This work was developed with substantial help from an AI system (Claude).
+
+\begin{thebibliography}{9}
+\bibitem{ABW} I.~Ara\'ujo, J.~Balogh, Y.~Wang, Maximum determinant and permanent of sparse $0$-$1$ matrices, \emph{Linear Algebra Appl.} 645 (2022) 194--228.
+\bibitem{BR} H.~Bruhn, D.~Rautenbach, Maximal determinants of combinatorial matrices, \emph{Linear Algebra Appl.} 553 (2018) 37--57.
+\bibitem{Ry} H.~J.~Ryser, Maximal determinants in combinatorial investigations, \emph{Canad. J. Math.} 8 (1956) 245--249.
+\bibitem{Br} L.~M.~Br\'egman, Some properties of nonnegative matrices and their permanents, \emph{Soviet Math. Dokl.} 14 (1973) 945--949.
+\end{thebibliography}
+\end{document}

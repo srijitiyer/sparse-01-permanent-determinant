@@ -1,0 +1,131 @@
+CAP AUDIT OF THE DETERMINANT (BRUHN-RAUTENBACH) CHECKS -- 30 Nov 2026
+=====================================================================
+Question: which determinant checks cap a degree / attachment count / member list / thread length, and is every cap
+justified?  Classes: (i) natural (the cap cannot bind); (ii) covered by monotonicity or a closed-form bound;
+(iii) unjustified -> enumeration extended here.  Nothing outside this folder was edited; every extension exec's the
+ORIGINAL script with only the cap line patched (assert: the patched line occurs exactly once).
+
+Facts used (members_info.out): E_det has 14 members, <= 16 vertices, sides <= 8, max degree 4.  h: C6 1.10310 (max),
+K2 1.05900, theta333 1.05083, all others <= 0.94231.  Every member of min degree 2 has >= 3 degree-2 vertices per side.
+Constants: (mu theta)^-2 = 0.82009, theta0^2 = 0.80015, theta0^2 h(C6) = 0.88264.
+
+CAP TABLE
+---------
+check (script)                     capped quantity                          cap        class  argument / extension
+P7 split children                  thread interior length L                 1..4       ii     A1
+ (multicomp_det_cont)              end degrees a, b                          3..6       ii     A2
+                                   attachment vertex Z-degree; far end       <6; b-1    i      Delta(E_det) = 4
+T1/T2, two pieces                  k = edges from w1 into Z1 u Z2            1..4       iii    B1 (extended)
+ (t12comp/t12_surv/t2comp _pre)    members: pairs from {K2, C6, theta}       --         i      B2
+                                   dummy degree 4 (q: 3), w1 padded to >= 4  --         i      B3
+T1/T2, one C6 (t1c6/t2c6 _pre)     k                                         1..4       i      C6 has 3 vertices per side
+T1 gap (t1gap_det/cd_pairs)        m3, m4 = edges from w3, w4 into M         1..3       ii     C1
+ (t1gap_det/enum_ta_det)           d2 = deg w2                               4..8       ii     C2
+                                   k_D = edges from w4 into D                1..6       ii     C2
+ (attach_k, halves, enum_td)       --                                        none       --     all subsets / gluings
+P4* gadget (cutgadget_fix det)     outside endpoint degree                   <= 6       ii     D1
+                                   Z-vertex degree after cut edges           <= 6       i      <= nblk cut edges: 4+2, C6 2+3
+ (pairjoin_det)                    joins only with Z in {K2, C6, theta}      --         i*     D2
+ (pairjoin_det)                    max degree <= 6, min degree >= 2          --         i      3 cut edges at one vertex = C1; leaf = P1
+Rule V in C2 (vcut_c2)             k_r = edges r -> Y                        <= 7       i      deg r <= 6 (good 4-cycle row)
+                                   k_c = edges c -> Y                        <= 7       ii     E1
+C2 4-cycle children (c4fin_c2)     deg r                                     3..6       i      good-4-cycle rows
+                                   number of members                         <= 2       i      each forces >= 3 r-edges
+                                   c's optional edges (two members)          <= 6       i      |optc| <= 6 (c4fin_caps.out)
+C2 member components (c2comp_det)  deg v, deg w                              <= 6       i      Q4/Q5 run only when Delta <= 5
+4-cycle rule (c4rule, c4margin)    row degrees                               <= 6       i      rule used only on listed triples
+                                   column degrees ('4' = high)               2,3,4      ii     F1
+closure (closure_det2)             MAXD (frame max degree)                   6          i      member Delta 4, frames add <= 2
+                                   thread frames: odd L in {1,3}, end 3..5;   --         ii     G1
+                                   L=2 ends 3..5; L=4 only adjacent ends
+                                   T1/T2 frames: deg w1                      3..5       i      only C6 beats the thresholds; <= 3 per side
+                                   C2 frames dv <= 4, dw <= 5                --         i      Q4/Q5 need Delta <= 5
+                                   4-cycle frames: column degree             2..5       --     superseded by c4fin_c2 (uncapped)
+regular components                 d                                         3..8       ii     H1
+ (spectral_regular)
+new P6 (cert_p6_route_det)         J, edges per side                         12, 16     ii     ratios 0.65619 / thread, 0.80015 / edge
+                                   >= 3 components via Gmax^2                --         i      Gmax = 0.64024 <= 1
+P7' (c6thread)                     outside degree                            3..11      ii     r(d) = theta0 for every d >= 4 (rule optional)
+not load-bearing                   triple_det (h > 1.04 members), p6frames_det (old P6), cutgadget_det_cont* (deg <= 6),
+                                   vcut_det* (kmax 7), t12c6_thread (withdrawn), detexh seeds (<= 12 vertices)
+
+ARGUMENTS FOR CLASS (ii)
+------------------------
+A1  Every child factor of P7 carries (mu theta)^-L, so L -> L+2 multiplies every term by 0.82009.  For L >= 3 the
+    pre-emptions do not depend on L: an interior vertex of a thread of length >= 3 can be neither side of a
+    containment, and the narrowed P6 counts only interior length exactly 2.  Run L <= 6: worst(L+2)/worst(L) =
+    0.82009 exactly for every (a, b); L = 5: 0.67528, L = 6: 0.68974.
+A2  Removing an end of degree d >= 4 multiplies its child by 1/psi(d) prod r <= theta0^(2d-4) (x 0.80015 per unit);
+    the other child only sees r(d) = theta0 (constant).  With every unknown at its worst (h(Z) <= h(C6), each
+    affected neighbour theta0, child bounds 1) the script's own factor is <= 0.92201 (L even) / 0.89293 (L odd)
+    whenever max(a, b) >= 7 (monotone_bounds.out).  Run a, b <= 8: 7,227,786 configurations, worst for
+    max(a, b) >= 7 = 0.8747, overall worst unchanged 0.98017.
+C1  Each extra edge w3 -> M multiplies F3 by theta0^2; F4, f_y and every class bound are constant once deg w3 >= 4.
+    Run m3, m4 <= 8: sup 0.901501 unchanged.
+C2  T depends on d2 only through r(d2) = theta0 (constant for d2 >= 4).  Each extra D-edge multiplies F4 by
+    <= theta0^2 (deg w4 >= 4 already).  Run d2 <= 12, k_D <= 10: worst 0.926583 unchanged.
+D1  Used endpoint of degree d: term ~ theta0^(2d), x theta0^2 per unit, x at most h(C6) when floor(b/2) grows:
+    <= 0.88264 per unit.  Unused endpoint loses <= 3 edges, so psi(d-lost)/psi(d) = theta0^lost is constant for
+    d >= 6; the refinement's c*/1 switch is fixed for d >= 6; R-subset and the bridge test are unchanged once padding
+    exists.  Run degree <= 8 (cutgadget_dx8.out): every value identical to cutgadget_fix_k2_v3.out
+    (C6 0.97416, theta 0.98934, others <= 0.90880).
+D2  pairjoin_det enumerates joins only with K2, C6, theta (and every member on the other side).  For every other
+    P4*-eligible Z the gadget closes WITHOUT the refinement, i.e. with R <= 1 in the no-cut-edge term, which is valid
+    for every member R of h <= 0.94231 (cutgadget_norefine6.out, v3 settings: worst 0.98369); joins with R in
+    {K2, C6, theta} are the same graphs as pairjoin's.  (* natural given this run.)
+E1  F1 = b1 psi(kr+e) psi(kc+e)/(psi(deg r) psi(deg c)) is constant for kc+e >= 4; max_n3 F2 is multiplied by
+    <= theta0^2 h(C6) = 0.88264 per unit of kc.  Checked for kc = 7..40, sr, sc <= 8 (monotone_bounds.out).
+F1  rc(d) = theta0 for all d >= 4; worst_col(dc) x theta0^2 per unit for dc >= 4.
+G1  excmargin re-run for L <= 16, 3 <= a <= b <= 14 (excmargin_ext.out): frames are needed only for L = 1 with the
+    removed end of degree 3..5, L = 2 (C1 any ends, C2 ends (3,3), (4,4)), and L = 4 C1 with adjacent ends -- all
+    inside the closure; the L = 2 'adjacent' rows are 4-cycles p0 i1 i2 q, pre-empted by R-subset.  Two exceptional
+    children (H - P a member AND a member left in H - P - p - q): thread_frames_ext.out builds every member + thread
+    of length 2, 4, 6, 8 between every opposite-side pair (425 graphs each, 106 of them with a member in X - p - q):
+    no new exception, worst 0.99315 (L = 2), 0.98463 (L = 4).
+H1  Exact integer comparison R_d <= mu^2 psi(d)^2 for d = 3..40; for d > 40, R_d^2 < d^1.01 while
+    (mu^2 psi(d)^2)^2 = 24^(2/7) 108^(2(d-3)/21): log-margin 14.1 at d = 41 and increasing.
+
+CLASS (iii): T1/T2 GRANDCHILDREN WITH TWO EXCEPTIONAL PIECES (t12_kext.out)
+--------------------------------------------------------------------------
+B1  Without C4-freeness w1 may meet every vertex of the B-side (up to 8 for theta + theta); the scripts stopped at 4.
+    All 26 previous T1 survivors already had k = 4.  Extended to k <= |B-side|, both P6 predicates:
+      T1: 33,188 -> 48,782 configurations, survivors 26 -> 64 (k=5: 36, k=6: 2).  60 are finite (the whole graph is the local
+          picture): worst exact |det| / (c* Psi) = 0.26050, unchanged.  4 attach to the rest only through the
+          dummy w2 (2 old with k=4, 2 new with k=6): u-w2 is a bridge, so P3 (or C1) applies first.
+      T2: 2,324 configurations (was 1,632), 0 survivors.
+    No failure.
+B2  T1/T2 thresholds >= 1.06407 (t12_thresh.py); a product with any member outside {K2, C6, theta} is
+    <= 1.1031 x 0.94231 = 1.0395.  A third piece cannot attach in any survivor (finite, or only w2 carries the rest).
+B3  A dummy's degree enters only the T1/T2 precondition count and the P4* end test (both favour 'high'); padding only
+    weakens R-subset; no survivor uses w1 as a padding carrier.
+
+STRUCTURAL GAPS CHECKED ALONG THE WAY (not caps, but implicit restrictions of multicomp_det_cont's L-even model)
+-----------------------------------------------------------------------------------------------------------
+(a) thread ends p0 ~ q never modelled.  L = 2: a 4-cycle p0 i1 i2 q, pre-empted by R-subset (N(i1) <= N(q)).
+    Patched run (L = 4, 6; a, b <= 8): worst 0.75702 (multicomp_adj.out).
+(b) the remainder Y of H - P - p0 - q is bounded by 1 with high attachments; a member of Y with low attachments
+    can exceed that: K2 x 1.02495 (only L != 2; two K2 = new P6), C6 with >= 4 edges x 1.03329 (fewer: P4*); every
+    other member <= 1.  Patched run (a, b <= 8): worst 0.96864 (L = 2, unchanged), L = 4 0.84904, L = 6 0.69629
+    (multicomp_ymem.out).  Both together: worst 0.76248 (multicomp_adj_ymem.out).
+
+CONCERN 2 (concern2_c8_e12.out)
+-------------------------------
+C8: |det| = 0.  The 12-vertex member (degrees 2^8 3^4, pm 5): |det| = 3, = 0.62532 of c* Psi; exact 42nd-power test:
+not det-exceptional; the strong form holds for both.  So both satisfy their class bound outright; as non-members they
+are bounded by c*, which only lowers every margin where the permanent proof used h.  No determinant check loads the
+permanent E (only the evidence script det_members.py).
+
+SUMMARY OF RUNS (all single core; times on this machine)
+--------------------------------------------------------
+t12_kext.out, t12_kext_t1_new_full.out   T1/T2 k <= |B-side|, old and narrowed P6     no failure (B1)        ~11 s
+multicomp_ext.out                        L <= 6, a, b <= 8, narrowed P6               worst 0.98017          469 s
+multicomp_adj / _ymem / _adj_ymem.out    adjacent ends; members in Y                 0.75702/0.96864/0.76248 224-459 s
+small_ext_cd_pairs / _enum_ta / _c2comp  m3,m4 <= 8; d2 <= 12, kD <= 10; dv,dw <= 8   unchanged              57/5/0 s
+cutgadget_dx8.out, cutgadget_norefine6   endpoint degree <= 8; no refinement          unchanged / 0.98369    20/8 s
+excmargin_ext.out, thread_frames_ext.out L <= 16, ends <= 14; member + thread         within caps / no new exception
+monotone_bounds.out                      closed forms A2, E1, F1, H1, P6 ratios      all < 1
+concern2_c8_e12.out, members_info.out, c4fin_caps.out                                facts above
+
+VERDICT: one unjustified cap (T1/T2 attachments from w1, k <= 4); extending it adds 38 T1 survivors, all closed
+(36 finite at <= 0.2605 of the class bound, 2 behind a bridge).  Every other cap is natural or monotone, and every
+extension reproduces the original worst values.  No configuration fails beyond any cap.

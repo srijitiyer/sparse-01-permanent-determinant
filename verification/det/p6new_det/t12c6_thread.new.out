@@ -1,0 +1,6 @@
+t1c6_det.py: 12 survivors; best internal-thread factor, worst over survivors = 0.95256; survivors with no internal thread: 0
+t2c6_det.py: 18 survivors; best internal-thread factor, worst over survivors = 0.85704; survivors with no internal thread: 0
+
+==== narrowed-predicate summary for t12c6_thread.py 
+predicate calls 102; original vs re-implementation mismatches 0; old predicate fired 30, new fires 30; freed (old yes, new no) 0
+recorded survivors/failures (kind, previously pre-empted by the old predicate): {('survivor', False): 30}

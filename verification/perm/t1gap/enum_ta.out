@@ -1,0 +1,46 @@
+== step 1: member C inside member Y3 ==
+Y3=M8                 w3=2 C=C6        w1=0 k_C=1 d3=3 deg_C(w1)=2 -> P4* on C
+Y3=M8                 w3=2 C=C6        w1=3 k_C=1 d3=3 deg_C(w1)=2 -> P4* on C
+Y3=M8                 w3=2 C=C6        w1=5 k_C=1 d3=3 deg_C(w1)=2 -> P4* on C
+Y3=M8                 w3=1 C=K2        w1=6 k_C=1 d3=4 deg_C(w1)=1 -> survives
+Y3=E7(C6-C6)          w3=1 C=C6        w1=4 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E7(C6-C6)          w3=1 C=C6        w1=6 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E7(C6-C6)          w3=1 C=C6        w1=11 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E7(C6-C6)          w3=0 C=C6        w1=2 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E7(C6-C6)          w3=0 C=C6        w1=3 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E7(C6-C6)          w3=0 C=C6        w1=9 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E10(C6-thetaInt)   w3=1 C=theta333  w1=4 k_C=1 d3=4 deg_C(w1)=3 -> P4* on C
+Y3=E10(C6-thetaInt)   w3=1 C=theta333  w1=7 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E10(C6-thetaInt)   w3=1 C=theta333  w1=12 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E10(C6-thetaInt)   w3=1 C=theta333  w1=13 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E10(C6-thetaInt)   w3=0 C=C6        w1=2 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E10(C6-thetaInt)   w3=0 C=C6        w1=3 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E10(C6-thetaInt)   w3=0 C=C6        w1=10 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E11(theta+P2)      w3=2 C=theta333  w1=0 k_C=1 d3=3 deg_C(w1)=2 -> P4* on C
+Y3=E11(theta+P2)      w3=2 C=theta333  w1=3 k_C=1 d3=3 deg_C(w1)=2 -> P4* on C
+Y3=E11(theta+P2)      w3=2 C=theta333  w1=4 k_C=1 d3=3 deg_C(w1)=2 -> P4* on C
+Y3=E11(theta+P2)      w3=2 C=theta333  w1=6 k_C=1 d3=3 deg_C(w1)=3 -> P4* on C
+Y3=E11(theta+P2)      w3=1 C=K2        w1=7 k_C=1 d3=5 deg_C(w1)=1 -> survives
+Y3=E13(C6-thetaPole)  w3=1 C=C6        w1=5 k_C=1 d3=5 deg_C(w1)=2 -> P4* on C
+Y3=E13(C6-thetaPole)  w3=1 C=C6        w1=7 k_C=1 d3=5 deg_C(w1)=2 -> P4* on C
+Y3=E13(C6-thetaPole)  w3=1 C=C6        w1=13 k_C=1 d3=5 deg_C(w1)=2 -> P4* on C
+Y3=E13(C6-thetaPole)  w3=0 C=theta333  w1=2 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E13(C6-thetaPole)  w3=0 C=theta333  w1=3 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E13(C6-thetaPole)  w3=0 C=theta333  w1=4 k_C=1 d3=4 deg_C(w1)=2 -> P4* on C
+Y3=E13(C6-thetaPole)  w3=0 C=theta333  w1=10 k_C=1 d3=4 deg_C(w1)=3 -> P4* on C
+Y3=E14(theta-theta)   w3=1 C=theta333  w1=5 k_C=1 d3=5 deg_C(w1)=2 -> P4* on C
+Y3=E14(theta-theta)   w3=1 C=theta333  w1=7 k_C=1 d3=5 deg_C(w1)=2 -> P4* on C
+Y3=E14(theta-theta)   w3=1 C=theta333  w1=9 k_C=1 d3=5 deg_C(w1)=2 -> P4* on C
+Y3=E14(theta-theta)   w3=1 C=theta333  w1=15 k_C=1 d3=5 deg_C(w1)=3 -> P4* on C
+Y3=E14(theta-theta)   w3=0 C=theta333  w1=2 k_C=1 d3=5 deg_C(w1)=2 -> P4* on C
+Y3=E14(theta-theta)   w3=0 C=theta333  w1=3 k_C=1 d3=5 deg_C(w1)=2 -> P4* on C
+Y3=E14(theta-theta)   w3=0 C=theta333  w1=4 k_C=1 d3=5 deg_C(w1)=2 -> P4* on C
+Y3=E14(theta-theta)   w3=0 C=theta333  w1=12 k_C=1 d3=5 deg_C(w1)=3 -> P4* on C
+
+== step 2: attachments of w4 into M ==
+Y3=M8 w3=1 w4~(5,): thread ends [('1', '5'), ('1', '5')] -> P6 [('1', '5')] P5 []
+Y3=E11(theta+P2) w3=1 w4~(6,): thread ends [('1', '6'), ('1', '6'), ('1', '6')] -> P6 [('1', '6')] P5 []
+
+== step 3: exact worst-case T1 for each case (unknown D: d2,d4 in 4..9, unknown neighbours low/high) ==
+Y3=M8 w3=1 w4~(5,): d1=2 d3=4 worst T1 = 0.926583 at (d2,d4,D-types,alpha)=(4, 4, (4, 4), 0.8369986864739654)
+Y3=E11(theta+P2) w3=1 w4~(6,): d1=2 d3=5 worst T1 = 0.878943 at (d2,d4,D-types,alpha)=(4, 4, (4, 4), 0.7417024014671275)

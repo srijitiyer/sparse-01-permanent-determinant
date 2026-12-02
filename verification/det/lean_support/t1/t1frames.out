@@ -1,0 +1,51 @@
+T2 frames in the t12Frame layout: {'frames': 90, 'nocont': 10, 'exc': 0}, worst 0.75039
+HIGH3 family without NoContainM: 21813 frames, 0 exceptional
+
+=== T1 frames (with HIGH3) ===
+  E07   {'frames': 144, 'mindeg': 144, 'nocont': 33, 'exc': 0}
+  E07T  {'frames': 144, 'mindeg': 144, 'nocont': 33, 'exc': 0}
+  E16   {'frames': 144, 'mindeg': 144, 'nocont': 26, 'exc': 0}
+  E16T  {'frames': 144, 'mindeg': 144, 'nocont': 26, 'exc': 0}
+  E11   {'frames': 504, 'mindeg': 504, 'nocont': 98, 'exc': 0}
+  E11T  {'frames': 504, 'mindeg': 504, 'nocont': 98, 'exc': 0}
+  E12   {'frames': 3945, 'mindeg': 3945, 'nocont': 934, 'exc': 0}
+  E12T  {'frames': 3945, 'mindeg': 3945, 'nocont': 934, 'exc': 0}
+  E13   {'frames': 1485, 'mindeg': 1485, 'nocont': 306, 'exc': 0}
+  E14   {'frames': 1485, 'mindeg': 1485, 'nocont': 265, 'exc': 0}
+  E14T  {'frames': 1485, 'mindeg': 1485, 'nocont': 301, 'exc': 0}
+  E15   {'frames': 3942, 'mindeg': 3942, 'nocont': 810, 'exc': 0}
+  E15T  {'frames': 3942, 'mindeg': 3942, 'nocont': 810, 'exc': 0}
+TOTAL {'frames': 21813, 'mindeg': 21813, 'nocont': 4674, 'exc': 0}
+worst non-exceptional |det|/(c* Psi) = 0.68365 at ('E13', ((0, 6), 1, (1, 2, 4), 3))
+python time 2.1s
+
+=== T1 frames (without the degree filter) ===
+  E02   {'frames': 21, 'mindeg': 21, 'nocont': 9, 'exc': 0}
+  E02T  {'frames': 21, 'mindeg': 21, 'nocont': 9, 'exc': 0}
+  E03   {'frames': 180, 'mindeg': 180, 'nocont': 66, 'exc': 0}
+  E03T  {'frames': 180, 'mindeg': 180, 'nocont': 66, 'exc': 0}
+  E05   {'frames': 180, 'mindeg': 96, 'nocont': 27, 'exc': 0}
+  E05T  {'frames': 180, 'mindeg': 135, 'nocont': 34, 'exc': 0}
+  E06   {'frames': 930, 'mindeg': 930, 'nocont': 324, 'exc': 0}
+  E06T  {'frames': 930, 'mindeg': 930, 'nocont': 324, 'exc': 0}
+  E07   {'frames': 930, 'mindeg': 930, 'nocont': 371, 'exc': 0}
+  E07T  {'frames': 930, 'mindeg': 930, 'nocont': 371, 'exc': 0}
+  E08   {'frames': 930, 'mindeg': 480, 'nocont': 153, 'exc': 0}
+  E08T  {'frames': 930, 'mindeg': 558, 'nocont': 156, 'exc': 0}
+  E16   {'frames': 930, 'mindeg': 930, 'nocont': 364, 'exc': 0}
+  E16T  {'frames': 930, 'mindeg': 930, 'nocont': 364, 'exc': 0}
+  E09   {'frames': 3780, 'mindeg': 3780, 'nocont': 1208, 'exc': 0}
+  E09T  {'frames': 3780, 'mindeg': 3780, 'nocont': 1208, 'exc': 0}
+  E11   {'frames': 3780, 'mindeg': 3780, 'nocont': 1344, 'exc': 0}
+  E11T  {'frames': 3780, 'mindeg': 3780, 'nocont': 1344, 'exc': 0}
+  E12   {'frames': 13335, 'mindeg': 13335, 'nocont': 4622, 'exc': 0}
+  E12T  {'frames': 13335, 'mindeg': 13335, 'nocont': 4622, 'exc': 0}
+  E13   {'frames': 13335, 'mindeg': 13335, 'nocont': 4193, 'exc': 0}
+  E13T  {'frames': 13335, 'mindeg': 13335, 'nocont': 3974, 'exc': 0}
+  E14   {'frames': 13335, 'mindeg': 13335, 'nocont': 4164, 'exc': 0}
+  E14T  {'frames': 13335, 'mindeg': 13335, 'nocont': 4184, 'exc': 0}
+  E15   {'frames': 42840, 'mindeg': 42840, 'nocont': 12546, 'exc': 0}
+  E15T  {'frames': 42840, 'mindeg': 42840, 'nocont': 12546, 'exc': 0}
+TOTAL {'frames': 189012, 'mindeg': 188061, 'nocont': 58593, 'exc': 0}
+worst non-exceptional |det|/(c* Psi) = 1.00000 at ('E05', ((1, 3), 0, (2, 3), 0))
+python time 23.4s

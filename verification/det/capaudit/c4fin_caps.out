@@ -1,0 +1,2 @@
+max |optc| over two-member configurations: 6 (cap 6 is vacuous iff <= 6)
+min number of forced r-edges per member (degree-2 columns): 3 -> at most 2 members with deg r <= 6

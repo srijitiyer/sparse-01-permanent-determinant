@@ -1,0 +1,38 @@
+[0] identity det H = +-det X1 +- det X2 on 3000 random P6 graphs: 0 failures
+[1] member attachment patterns: 251386; pre-empted {'P4* on the member': 4948, 'R-subset': 193956, 'P1 leaf': 1140, 'P3 bridge': 508, 'C1 cut vertex': 728}; surviving 50106 (39s)
+     C6                 h=1.10310:     14 patterns, fewest edges 4, max g = c*theta0^k = 0.42353
+     M8                 h=0.90464:     68 patterns, fewest edges 2, max g = c*theta0^k = 0.56055
+     theta333           h=1.05083:     96 patterns, fewest edges 4, max g = c*theta0^k = 0.41688
+     E4(10,noC4)        h=0.88981:    516 patterns, fewest edges 4, max g = c*theta0^k = 0.35882
+     E5(12,noC4)        h=0.91216:   1876 patterns, fewest edges 4, max g = c*theta0^k = 0.37390
+     E6(12,noC4)        h=0.94231:   1496 patterns, fewest edges 4, max g = c*theta0^k = 0.37383
+     E7(14,noC4)        h=0.92687:   7602 patterns, fewest edges 4, max g = c*theta0^k = 0.37993
+     E8(14,noC4)        h=0.89766:   6280 patterns, fewest edges 4, max g = c*theta0^k = 0.36199
+     E9(10,noC4)        h=0.87599:    248 patterns, fewest edges 4, max g = c*theta0^k = 0.34188
+     theta3333          h=0.91940:    554 patterns, fewest edges 4, max g = c*theta0^k = 0.36474
+     E11(14,noC4)       h=0.91246:   6250 patterns, fewest edges 4, max g = c*theta0^k = 0.36795
+     E12(16,noC4)       h=0.88356:  24620 patterns, fewest edges 4, max g = c*theta0^k = 0.36217
+     E13(10,C4)         h=0.88981:    486 patterns, fewest edges 4, max g = c*theta0^k = 0.36474
+[2] Gmax = max_W c(W) theta0^k(W) = 0.64024 (non-member k=2: theta0^4 = 0.64024); two or more components: ratio <= 0.90619
+     beyond J=12, k=16: f2 shrinks by mu^-2 theta^-2 theta0^2 = 0.65619 per thread and by <= theta0^2 = 0.80015 per edge, f1 <= 0.65619
+[3] worst factor over configurations no earlier rule pre-empts: 0.97696  at  J=1 member M8 A=(5,) B=(0,) (k_a=1, k_b=1)
+    configurations above 1 and how they are pre-empted:
+      1.03529  R empty, J=2: H = theta(3^3), exact h/c* = 1.20064  ->  member of E_det
+      1.02556  J=1 one non-member component, k_a=1 k_b=1 (all ends deg>=4, b<=1)  ->  P4* (thread C6 cut off by 2 edges, ends of degree >= 3)
+    largest member-component factors (not pre-empted), per member:
+      0.97696  J=1 M8 k_a=1 k_b=1 A=(5,) B=(0,)
+      0.91451  J=1 C6 k_a=2 k_b=2 A=(1, 2) B=(0, 3)
+      0.91045  J=1 theta333 k_a=2 k_b=2 A=(1, 2) B=(0, 7)
+      0.88791  J=1 E7(14,noC4) k_a=2 k_b=2 A=(1, 2) B=(0, 4)
+      0.88423  J=1 E5(12,noC4) k_a=2 k_b=2 A=(1, 2) B=(0, 4)
+      0.88419  J=1 E6(12,noC4) k_a=2 k_b=2 A=(1, 2) B=(0, 4)
+      0.88061  J=1 E11(14,noC4) k_a=2 k_b=2 A=(1, 2) B=(0, 13)
+      0.87865  J=1 theta3333 k_a=2 k_b=2 A=(1, 2) B=(0, 9)
+      0.87865  J=1 E13(10,C4) k_a=2 k_b=2 A=(1, 9) B=(0, 3)
+      0.87708  J=1 E12(16,noC4) k_a=2 k_b=2 A=(1, 12) B=(0, 15)
+      0.87697  J=1 E8(14,noC4) k_a=2 k_b=2 A=(1, 2) B=(0, 4)
+      0.87504  J=1 E4(10,noC4) k_a=2 k_b=2 A=(1, 2) B=(0, 3)
+      0.86470  J=1 E9(10,noC4) k_a=2 k_b=2 A=(2, 6) B=(0, 9)
+[4] X1 a member (H = member + length-2 thread): worst h(H)/c* = 0.99315; above 1 or members: [('C6', 0, 4, 'member'), ('C6', 1, 5, 'member'), ('C6', 2, 3, 'member'), ('M8', 1, 7, 'member'), ('theta333', 0, 5, 'member'), ('theta333', 0, 6, 'member'), ('theta333', 1, 7, 'member'), ('theta333', 2, 3, 'member'), ('theta333', 2, 4, 'member'), ('theta333', 3, 6, 'member'), ('theta333', 4, 5, 'member'), ('E5(12,noC4)', 3, 5, 'member'), ('E6(12,noC4)', 0, 9, 'member'), ('E6(12,noC4)', 1, 11, 'member'), ('E6(12,noC4)', 2, 10, 'member'), ('E6(12,noC4)', 3, 8, 'member'), ('E6(12,noC4)', 4, 7, 'member'), ('E6(12,noC4)', 5, 6, 'member'), ('E11(14,noC4)', 0, 11, 'member')]
+[5] 12000 finite graphs (member + p0 + q + J+1 threads, J<=3, sample of patterns): worst exact h/c* = 0.78505 (0.78505 when X1 is not a member); exact value above the margin bound: 0 (all with X1 a member: True)
+done (48s)

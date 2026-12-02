@@ -1,0 +1,16 @@
+tried 140 configurations; survivors (not preempted): 12
+boundary-edge counts of survivors: Counter({None: 12})
+   ('C6', None, 902, 1, 2, (0, 3), 1.1030999354432103)
+   ('C6', None, 902, 1, 2, (0, 5), 1.1030999354432103)
+   ('C6', None, 902, 1, 4, (0, 3), 1.1030999354432103)
+   ('C6', None, 902, 1, 4, (3, 5), 1.1030999354432103)
+   ('C6', None, 902, 2, 4, (0, 5), 1.1030999354432103)
+   ('C6', None, 902, 2, 4, (3, 5), 1.1030999354432103)
+   ('C6', None, 902, 1, 2, (0, 3), 1.1030999354432103)
+   ('C6', None, 902, 1, 2, (0, 5), 1.1030999354432103)
+   ('C6', None, 902, 1, 4, (0, 3), 1.1030999354432103)
+   ('C6', None, 902, 1, 4, (3, 5), 1.1030999354432103)
+
+==== narrowed-predicate summary for t1c6_det.py 
+predicate calls 72; original vs re-implementation mismatches 0; old predicate fired 18, new fires 18; freed (old yes, new no) 0
+recorded survivors/failures (kind, previously pre-empted by the old predicate): {('survivor', False): 12}

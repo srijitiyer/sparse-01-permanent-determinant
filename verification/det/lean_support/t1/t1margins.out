@@ -1,0 +1,36 @@
+== 1. member data ==
+c* = 0.875227774681
+  E01  K2    n=1 |det|=  1 Dp= 4 Dm=0 h=1.059001  rows [1] cols [1]  h<=1.0591:True  h<=0.9425:False
+  E02  C6    n=3 |det|=  2 Dp= 6 Dm=0 h=1.103100  rows [2, 2, 2] cols [2, 2, 2]  h<=1.0591:False  h<=0.9425:False
+  E03  theta n=4 |det|=  3 Dp= 6 Dm=0 h=1.050832  rows [3, 2, 2, 2] cols [3, 2, 2, 2]  h<=1.0591:True  h<=0.9425:False
+  E05        n=4 |det|=  2 Dp= 8 Dm=0 h=0.904641  rows [2, 2, 2, 2] cols [3, 2, 2, 1]  h<=1.0591:True  h<=0.9425:True
+  E06        n=5 |det|=  4 Dp= 8 Dm=2 h=0.919398  rows [4, 2, 2, 2, 2] cols [4, 2, 2, 2, 2]  h<=1.0591:True  h<=0.9425:True
+  E07        n=5 |det|=  4 Dp= 6 Dm=0 h=0.889813  rows [3, 3, 2, 2, 2] cols [3, 3, 2, 2, 2]  h<=1.0591:True  h<=0.9425:True
+  E08        n=5 |det|=  3 Dp= 9 Dm=1 h=0.875986  rows [3, 2, 2, 2, 2] cols [4, 2, 2, 2, 1]  h<=1.0591:True  h<=0.9425:True
+  E16        n=5 |det|=  4 Dp= 6 Dm=0 h=0.889813  rows [3, 3, 2, 2, 2] cols [3, 3, 2, 2, 2]  h<=1.0591:True  h<=0.9425:True
+  E09        n=6 |det|=  4 Dp=10 Dm=0 h=0.942313  rows [3, 2, 2, 2, 2, 2] cols [3, 2, 2, 2, 2, 2]  h<=1.0591:True  h<=0.9425:True
+  E11        n=6 |det|=  5 Dp= 8 Dm=0 h=0.912159  rows [3, 3, 2, 2, 2, 2] cols [3, 3, 2, 2, 2, 2]  h<=1.0591:True  h<=0.9425:True
+  E12        n=7 |det|=  8 Dp= 8 Dm=0 h=0.926867  rows [3, 3, 3, 2, 2, 2, 2] cols [3, 3, 3, 2, 2, 2, 2]  h<=1.0591:True  h<=0.9425:True
+  E13        n=7 |det|=  6 Dp=11 Dm=1 h=0.912464  rows [3, 3, 2, 2, 2, 2, 2] cols [4, 2, 2, 2, 2, 2, 2]  h<=1.0591:True  h<=0.9425:True
+  E14        n=7 |det|=  6 Dp=10 Dm=0 h=0.897663  rows [3, 3, 2, 2, 2, 2, 2] cols [3, 3, 2, 2, 2, 2, 2]  h<=1.0591:True  h<=0.9425:True
+  E15        n=8 |det|=  9 Dp=12 Dm=2 h=0.883561  rows [4, 3, 2, 2, 2, 2, 2, 2] cols [4, 3, 2, 2, 2, 2, 2, 2]  h<=1.0591:True  h<=0.9425:True
+  largest h among the members other than K2, C6, theta: 0.942313 (E09)
+  (M3) E03: row degrees [2, 2, 2, 3], column degrees [3, 2, 2, 2]
+  (M3) E03T: row degrees [3, 2, 2, 2], column degrees [2, 2, 2, 3]
+
+== 2. rule constants ==
+  exact thresholds: all-high S <= 2.083645;  one-low S <= 2.083452
+  S* = 2.0591: all-high value 0.988220 (42nd-power test True);  one-low value 0.994251 c* (Lean-bracket test True, slack 5.031e-03)
+  S* = 2.0700: all-high value 0.993451 (42nd-power test True);  one-low value 0.996824 c* (Lean-bracket test True, slack 2.779e-03)
+  S* = 2.0800: all-high value 0.998251 (42nd-power test True);  one-low value 0.999185 c* (Lean-bracket test True, slack 7.132e-04)
+  S* = 2.0834: all-high value 0.999882 (42nd-power test True);  one-low value 0.999988 c* (Lean-bracket test True, slack 1.068e-05)
+
+== 3. structural case bounds (need <= S*) ==
+  c* <= 0.8753 via mu <= 1.2548346929: True  (value 0.875228)
+  alpha1 (G_w' connected with a low vertex, <= 3 comps of G_w): 2.063285  <= 2.07: True
+  alpha2 / gamma1 (one grandchild <= 1.0591, other <= 1): 2.059100  <= 2.07: True
+  gamma2 (both sides > 1: both mains <= 0.9425): 1.996403  <= 2.07: True
+  gamma2' (one side > 1, other main <= 0.9425): 2.064193  <= 2.07: True
+  max = 2.064193
+
+  h(K2) = 1.059001, h(theta) = 1.050832, h(C6) = 1.103100

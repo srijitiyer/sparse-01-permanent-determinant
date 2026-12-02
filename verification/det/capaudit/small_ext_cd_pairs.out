@@ -1,0 +1,23 @@
+halves (no local cut/bridge): 3566, up to automorphism: 671  (1s)
+NOTE: with M = ∅ and C, D members (even order), |V(H)| = 5 + |C| + |D| is odd, so H is unbalanced (det 0):
+      the M = ∅ rows below are for completeness only; the case cannot occur for a square matrix.
+
+M = ∅ (without P5/P6): max T1 = 0.889897
+   C: theta333 w1=1(d1=4) N3=[0, 2, 3] k=3
+   D: E5(12) w1=0(d1=4) N3=[1] k=1
+   alpha=1.00536 beta=0.76361 f_u=0.50816 f_y=0.49991
+M ≠ ∅ (without P5/P6): sup T1 = 0.901501 at (m3, m4) = (1, 2)
+   C: theta333 w1=1(d1=4) N3=[0, 2, 3] k=3
+   D: K2 w1=0(d1=2) N3=[1] k=1
+   alpha=0.78683 beta=1.03268 f_u=0.49991 f_y=0.50816
+
+M = ∅ (with P5/P6 pre-emption): max T1 = 0.885172
+   C: theta333 w1=1(d1=4) N3=[0, 2, 3] k=3
+   D: E4(10,3^4) w1=1(d1=4) N3=[2] k=1
+   alpha=0.99070 beta=0.76361 f_u=0.50816 f_y=0.49991
+M ≠ ∅ (with P5/P6 pre-emption): sup T1 = 0.901501 at (m3, m4) = (1, 2)
+   C: theta333 w1=1(d1=4) N3=[0, 2, 3] k=3
+   D: K2 w1=0(d1=2) N3=[1] k=1
+   alpha=0.78683 beta=1.03268 f_u=0.49991 f_y=0.50816
+total 56s
+[capaudit] cd_pairs: 57s

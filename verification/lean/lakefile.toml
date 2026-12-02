@@ -1,0 +1,19 @@
+name = "abw_permanent"
+version = "0.1.0"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+
+[[lean_lib]]
+name = "ABWPermanent"
+srcDir = "."
+roots = ["ABWDefs", "ABWIdentities", "ABWExceptional", "ABWArith", "ABWMatchings", "ABWRules", "ABWRules2", "ABWRulesNum", "ABWRulesQ", "ABWClosure", "ABWRulesC", "ABWClosure2", "ABWRulesP6", "ABWRulesT12", "ABWClosure3", "ABWRulesCut", "ABWClosure4", "ABWClosure5", "ABWClosure6", "ABWClosure7", "ABWClosure8", "ABWClosure9", "ABWClosure10", "ABWClosure11", "ABWClosure12", "ABWClosure13", "ABWClosure14", "ABWClosure15", "ABWClosure16", "ABWTheoremB", "ABWCoverage", "ABWStepC1", "ABWClosure17", "ABWStepLoop", "ABWClosure18", "ABWStepBridge", "ABWStepCut", "ABWStepC2", "ABWStepP6", "ABWStepReg", "ABWStepP7", "ABWStepCV", "ABWStepOdd", "ABWStepEven", "ABWStepRes", "ABWStepT2", "ABWStepP6Res", "ABWClosure19", "ABWStepT1"]
+
+# The determinant theorem (Bruhn–Rautenbach conjecture); imports ABWPermanent.
+[[lean_lib]]
+name = "ABWDeterminant"
+srcDir = "det"
+roots = ["ABWDetDefs", "ABWDetSub", "ABWDetIdentities", "ABWDetExceptional", "ABWDetTheoremB", "ABWDetC4Free", "ABWDetRules", "ABWDetRulesQ", "ABWDetRulesT12", "ABWDetRulesC4", "ABWDetRulesCut", "ABWDetRulesP6", "ABWDetRulesExc", "ABWDetSpectral", "ABWDetStepC2", "ABWDetStepLeaf", "ABWDetStepBridge", "ABWDetStepThread", "ABWDetClosure", "ABWDetClosure2", "ABWDetClosure3", "ABWDetThick", "ABWDetStepThr", "ABWDetStepThr2", "ABWDetStepP6", "ABWDetStepT2", "ABWDetClosure4", "ABWDetStepT2F", "ABWDetCut", "ABWDetClosure5", "ABWDetClosure6", "ABWDetPJ", "ABWDetClosure7", "ABWDetStepP4", "ABWDetClosure8", "ABWDetClosure9", "ABWDetRulesT1S", "ABWDetStepT1F", "ABWDetStepT1", "ABWDetFinal"]

@@ -1,0 +1,5 @@
+configurations above 1 with the exact X1 bound c*:
+  J=1 a=3 b=3 low_a=0 low_b=0 deg2=0 -> 1.02556
+  J=2 a=3 b=3 low_a=0 low_b=0 deg2=0 -> 1.03529
+worst over all other (J, a, b): 0.96578 at (2, 3, 4)
+Lean-style crude bound (cb from new end degrees, b(R) <= 1), worst outside the fails: 1.01236
